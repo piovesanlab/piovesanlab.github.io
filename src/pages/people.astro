@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+const people = (await getCollection("people")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout title="People">
+  <div class="wrap">
+    <PageIntro
+      label="People"
+      title="Connected by curiosity."
+      lead="We are a computational biology research group at the Department of Biomedical Sciences, University of Padua."
+    />
+    {await Promise.all(
+      people.map(async (person) => {
+        const { Content } = await render(person);
+        return (
+          <section class="content-section">
+            {person.data.photo && (
+              <img
+                class="person-photo"
+                src={person.data.photo}
+                alt={person.data.name}
+                width="160"
+                height="160"
+                loading="lazy"
+              />
+            )}
+            <h2>{person.data.name}</h2>
+            <p class="person-role">{person.data.role}</p>
+            <Content />
+            {person.data.orcid && <a href={person.data.orcid}>ORCID ↗</a>}
+          </section>
+        );
+      }),
+    )}
+    <section class="content-section">
+      <h2>Make your next question ours.</h2>
+      <p>
+        Our interests span bioinformatics, molecular biology, data science and
+        software development, connected by a curiosity about proteins that
+        cannot be adequately described by a single static structure.
+      </p>
+      <a href="/join/">Find out about joining the lab ↗</a>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import { pillars } from "../data/research";
+---
+
+<div class="research-grid">
+  {pillars.map((p, i) => (
+    <a class="research-card" href={`/research/#${p.id}`}>
+      <span class="number">0{i + 1}</span>
+      <h3>{p.title}</h3>
+      <p>{p.question}</p>
+      <span class="card-bottom">
+        Explore this direction <span aria-hidden="true">↗</span>
+      </span>
+    </a>
+  ))}
+</div>

@@ -1,0 +1,61 @@
+---
+const curves = Array.from({ length: 9 }, (_, i) => {
+  const points = Array.from({ length: 100 }, (_, j) => {
+    const t = j / 99;
+    const x = 110 + t * 530;
+    const envelope = Math.sin(t * Math.PI);
+    const y =
+      185 +
+      Math.sin(t * Math.PI * (4 + i * 0.3) + i * 0.6) * envelope * (25 + i * 9);
+    return `${j ? "L" : "M"} ${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  return points;
+});
+---
+
+<figure class="ensemble">
+  <div class="figure-top">
+    <span>ONE SEQUENCE. MANY POSSIBILITIES.</span>
+    <span>FIG. 01</span>
+  </div>
+  <svg viewBox="0 0 760 370" role="img" aria-labelledby="ensemble-title">
+    <title id="ensemble-title">Conceptual diagram: one protein sequence gives rise to multiple conformational states and context-dependent functions</title>
+    <defs>
+      <linearGradient id="ink">
+        <stop stop-color="#69c9c7" />
+        <stop offset=".5" stop-color="#006b73" />
+        <stop offset="1" stop-color="#00a3a6" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M30 185H110M640 185L710 100M640 185H710M640 185L710 270"
+      fill="none"
+      stroke="#89b9bd"
+      stroke-width="1"
+    />
+    {curves.map((d, i) => (
+      <path
+        d={d}
+        fill="none"
+        stroke="url(#ink)"
+        stroke-width={i === 4 ? 2.5 : 1.5}
+        opacity={0.4 + i * 0.06}
+      />
+    ))}
+    {[100, 185, 270].map((y) => (
+      <circle cx="710" cy={y} r="5" fill="#006b73" />
+    ))}
+    <text x="30" y="210" class="sequence-label">
+      MEK…
+    </text>
+    <circle cx="110" cy="185" r="4" fill="#006b73" />
+  </svg>
+  <figcaption>
+    <span>Sequence</span>
+    <span>Dynamic states</span>
+    <span>Function</span>
+  </figcaption>
+  <p class="figure-note">
+    A conceptual view of the sequence–function continuum
+  </p>
+</figure>

@@ -1,0 +1,19 @@
+[
+  {
+    "title": "MOBIDB in 2025: integrating ensemble properties and function annotations for intrinsically disordered proteins",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39470701/",
+    "resource": "MobiDB",
+    "description": "MobiDB brings curated evidence, structure-derived annotations and predictions into one resource. This update connects protein disorder with ensemble properties and functional annotations, helping researchers explore how flexible regions behave and what they do.",
+    "year": 2025,
+    "journal": "Nucleic Acids Research",
+    "image": "/publications/mobidb-2025-graphical-abstract.jpg",
+    "imageAlt": "MobiDB graphical abstract showing four complementary annotation sources: curated and homology data, structure-derived evidence, predictions, and function.",
+    "imageWidth": 742,
+    "imageHeight": 314,
+    "imageCaption": "Graphical abstract: complementary evidence for protein disorder, ensemble properties and function.",
+    "credit": "Piovesan et al.",
+    "imageSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11701742/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]

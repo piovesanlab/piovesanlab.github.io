@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import PublicationFeature from "../components/PublicationFeature.astro";
+import publications from "../data/selected-publications.json";
+---
+
+<BaseLayout title="Publications">
+  <div class="wrap">
+    <PageIntro
+      label="Publications"
+      title="The work behind the questions."
+      lead="Selected research connecting protein disorder, biological evidence and dynamic function."
+    />
+    <section class="publication-list" aria-label="Selected publications">
+      {publications.map((publication) => (
+        <PublicationFeature publication={publication} />
+      ))}
+    </section>
+    <section class="content-section">
+      <h2>Explore further</h2>
+      <p>
+        Find additional publications and research activity through Damiano
+        Piovesan’s University of Padua profile.
+      </p>
+      <a href="https://research.biomed.unipd.it/faculty-pages/damiano-piovesan">
+        University research profile ↗
+      </a>
+    </section>
+  </div>
+</BaseLayout>

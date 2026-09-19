@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { pillars } from "../data/research";
+---
+
+<BaseLayout title="Research">
+  <div class="wrap">
+    <PageIntro
+      label="Research"
+      title="From sequence to dynamic function."
+      lead="How does sequence encode not one structure, but a distribution of functional states? Three connected directions shape our research programme."
+    />
+    {pillars.map((p, i) => (
+      <section class="content-section" id={p.id}>
+        <span class="number">0{i + 1}</span>
+        <h2>{p.title}</h2>
+        <h3>{p.question}</h3>
+        <p>{p.description}</p>
+        <p class="tags">{p.tags}</p>
+        <h3>Questions guiding our work</h3>
+        <ul>
+          {p.questions.map((q) => (
+            <li>{q}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

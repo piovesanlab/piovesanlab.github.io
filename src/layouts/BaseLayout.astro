@@ -1,0 +1,88 @@
+---
+import "../styles/global.css";
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = "Piovesan Lab studies how protein sequences encode disorder, conformational heterogeneity and context-dependent function at the University of Padua.",
+} = Astro.props;
+const links = [
+  "Research",
+  "People",
+  "Resources",
+  "Publications",
+  "Join",
+  "About",
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6fafa" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title ? `${title} — Piovesan Lab` : 'Piovesan Lab — Computational Biology of Dynamic Proteins'}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header wrap">
+      <a href="/" class="brand" aria-label="Piovesan Lab home">
+        <img
+          src="/brand/piovesan-lab.png"
+          alt="Piovesan Lab"
+          width="1659"
+          height="948"
+          fetchpriority="high"
+        />
+      </a>
+      <nav aria-label="Main navigation">
+        {links.map((label) => (
+          <a
+            href={`/${label.toLowerCase()}/`}
+            aria-current={
+              Astro.url.pathname.replace(/\/$/, "") ===
+              `/${label.toLowerCase()}`
+                ? "page"
+                : undefined
+            }
+          >
+            {label}
+            {label === "Join" && <span aria-hidden="true"> ↗</span>}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <div>
+        <a href="/" class="brand brand-footer" aria-label="Piovesan Lab home">
+          <img
+            src="/brand/piovesan-lab-tagline.png"
+            alt="Piovesan Lab — From sequence to function"
+            width="1659"
+            height="948"
+            loading="lazy"
+          />
+        </a>
+      </div>
+      <div>
+        Department of Biomedical Sciences
+        <br />
+        University of Padua · Italy
+      </div>
+      <div>
+        <a href="/about/#contact">Get in touch ↗</a>
+        <p class="small">© {new Date().getFullYear()} Piovesan Lab</p>
+      </div>
+    </footer>
+  </body>
+</html>

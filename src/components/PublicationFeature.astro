@@ -1,0 +1,62 @@
+---
+interface Props {
+  publication: {
+    title: string;
+    url: string;
+    resource: string;
+    description: string;
+    year?: number;
+    journal?: string;
+    image?: string;
+    imageAlt?: string;
+    imageWidth?: number;
+    imageHeight?: number;
+    imageCaption?: string;
+    credit?: string;
+    imageSource?: string;
+    license?: string;
+    licenseUrl?: string;
+  };
+}
+const { publication: p } = Astro.props;
+---
+
+<article class:list={["publication-feature", { "has-figure": p.image }]}>
+  {p.image && (
+    <figure class="publication-figure">
+      <a href={p.image} aria-label={`View full-size figure from ${p.title}`}>
+        <img
+          src={p.image}
+          alt={p.imageAlt ?? p.title}
+          width={p.imageWidth}
+          height={p.imageHeight}
+          loading="lazy"
+        />
+      </a>
+      <figcaption>
+        <p>
+          {p.imageCaption} <a href={p.image}>View full-size figure ↗</a>
+        </p>
+        <p>
+          <a href={p.imageSource}>{p.credit}</a>
+          {" · "}
+          <a href={p.licenseUrl}>{p.license}</a>
+        </p>
+      </figcaption>
+    </figure>
+  )}
+  <div class="publication-copy">
+    <p class="tags">
+      {p.resource}
+      {p.journal && ` · ${p.journal}`}
+      {p.year && ` · ${p.year}`}
+    </p>
+    <h3>
+      <a href={p.url}>{p.title}</a>
+    </h3>
+    <p>{p.description}</p>
+    <a class="text-link" href={p.url}>
+      Read the publication ↗
+    </a>
+  </div>
+</article>
