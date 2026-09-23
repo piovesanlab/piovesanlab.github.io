@@ -8,17 +8,46 @@ import { pillars } from "../data/research";
   <div class="wrap">
     <PageIntro
       label="Research"
-      title="From sequence to dynamic function."
-      lead="How does sequence encode not one structure, but a distribution of functional states? Three connected directions shape our research programme."
+      title="Research"
+      lead="We study protein disorder, evaluate computational predictions and investigate how sequence variation affects protein function."
     />
     {pillars.map((p, i) => (
       <section class="content-section" id={p.id}>
         <span class="number">0{i + 1}</span>
         <h2>{p.title}</h2>
-        <h3>{p.question}</h3>
         <p>{p.description}</p>
         <p class="tags">{p.tags}</p>
-        <h3>Questions guiding our work</h3>
+        {p.id === "evidence" && (
+          <div id="cafa">
+            <h3>CAFA: assessing protein function prediction</h3>
+            <p>
+              The Critical Assessment of protein Function Annotation (CAFA)
+              evaluates computational predictions against experimental
+              annotations collected after predictions are submitted. This
+              community benchmark tests how well methods assign biological
+              functions to proteins.
+            </p>
+            <p>
+              Our CAFA-evaluator software implements ontology-aware evaluation,
+              including Gene Ontology benchmarks. The CAFA 5 and CAFA 6 protein
+              function prediction challenges on Kaggle connect this assessment
+              with a broad machine learning community.
+            </p>
+            <div class="resource-links">
+              <a href="https://biofunctionprediction.org/cafa/">About CAFA ↗</a>
+              <a href="https://www.kaggle.com/competitions/cafa-5-protein-function-prediction">
+                CAFA 5 on Kaggle ↗
+              </a>
+              <a href="https://www.kaggle.com/competitions/cafa-6-protein-function-prediction">
+                CAFA 6 on Kaggle ↗
+              </a>
+              <a href="https://github.com/BioComputingUP/CAFA-evaluator">
+                CAFA-evaluator on GitHub ↗
+              </a>
+            </div>
+          </div>
+        )}
+        <h3>Research questions</h3>
         <ul>
           {p.questions.map((q) => (
             <li>{q}</li>

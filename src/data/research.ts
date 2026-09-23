@@ -1,7 +1,7 @@
 export const pillars = [
   {
     id: "dynamic-states",
-    title: "Dynamic protein states",
+    title: "Protein disorder and interactions",
     question:
       "How does a protein sequence encode an ensemble of functional states?",
     description:
@@ -14,10 +14,10 @@ export const pillars = [
   },
   {
     id: "evidence",
-    title: "Evidence and critical assessment",
+    title: "Protein data and prediction assessment",
     question: "How do we know what computational models have actually learned?",
     description:
-      "We develop approaches for integrating heterogeneous experimental evidence, building high-quality biological datasets and critically assessing predictive methods. Community resources, standards and benchmarking are central to this work.",
+      "We develop approaches for integrating heterogeneous experimental evidence, building high-quality biological datasets and critically assessing predictive methods. Community resources, standards and benchmarking through CAID and CAFA are central to this work.",
     tags: "Experimental evidence · Standards · Benchmarking",
     questions: [
       "How can heterogeneous experiments be integrated without losing their biological context?",
@@ -26,7 +26,7 @@ export const pillars = [
   },
   {
     id: "disease",
-    title: "Predictive biology and disease",
+    title: "Sequence variation and disease",
     question: "How do changes in sequence alter protein behaviour?",
     description:
       "We use machine learning and large-scale protein data to investigate the relationship between sequence, dynamic protein states and biological function, with particular interest in disease-associated perturbations and cancer.",

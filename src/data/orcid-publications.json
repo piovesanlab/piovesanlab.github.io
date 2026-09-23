@@ -1,0 +1,950 @@
+{
+  "orcid": "0000-0001-8210-2390",
+  "updatedAt": "2026-09-21T12:40:46.152Z",
+  "publications": [
+    {
+      "title": "Advances in Protein Function Prediction from the Fifth CAFA Challenge",
+      "year": 2026,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.64898/2026.04.27.716980",
+      "url": "https://doi.org/10.64898/2026.04.27.716980"
+    },
+    {
+      "title": "Critical Assessment of Protein Intrinsic Disorder Round 3 ‐ Predicting Disorder in the Era of Protein Language Models",
+      "year": 2026,
+      "journal": "Proteins: Structure, Function, and Bioinformatics",
+      "type": "journal-article",
+      "doi": "10.1002/prot.70045",
+      "url": "https://doi.org/10.1002/prot.70045"
+    },
+    {
+      "title": "emb2dis: a novel protein disorder prediction tool based on ResNets, dilated convolutions & protein language models",
+      "year": 2026,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.64898/2026.03.30.715414",
+      "url": "https://doi.org/10.64898/2026.03.30.715414"
+    },
+    {
+      "title": "Modeling intrinsically disordered regions from AlphaFold2 to AlphaFold3",
+      "year": 2026,
+      "journal": "Protein Science",
+      "type": "journal-article",
+      "doi": "10.1002/pro.70426",
+      "url": "https://doi.org/10.1002/pro.70426"
+    },
+    {
+      "title": "On the state of protein function prediction: a report on the fourth CAFA challenge",
+      "year": 2026,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.64898/2026.05.06.722942",
+      "url": "https://doi.org/10.64898/2026.05.06.722942"
+    },
+    {
+      "title": "The Hidden Disorder Divide: Reconciling Benchmark Inconsistencies in Intrinsically Disordered Protein Binding Site Prediction",
+      "year": 2026,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.64898/2026.06.24.733783",
+      "url": "https://doi.org/10.64898/2026.06.24.733783"
+    },
+    {
+      "title": "Toward a unified framework for determining conformational ensembles of disordered proteins",
+      "year": 2026,
+      "journal": "NATURE METHODS",
+      "type": "journal-article",
+      "doi": "10.1038/s41592-026-03003-2",
+      "url": "https://doi.org/10.1038/s41592-026-03003-2"
+    },
+    {
+      "title": "CAGI6 ID panel challenge: assessment of phenotype and variant predictions in 415 children with neurodevelopmental disorders (NDDs)",
+      "year": 2025,
+      "journal": "HUMAN GENETICS",
+      "type": "journal-article",
+      "doi": "10.1007/s00439-024-02722-w",
+      "url": "https://doi.org/10.1007/s00439-024-02722-w"
+    },
+    {
+      "title": "DisProt in 2024: improving function annotation of intrinsically disordered proteins ( vol 52 , pg D434 , 2024)",
+      "year": 2025,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkaf228",
+      "url": "https://doi.org/10.1093/nar/gkaf228"
+    },
+    {
+      "title": "DisProt in 2026: Enhancing intrinsically disordered proteins accessibility, deposition and annotation",
+      "year": 2025,
+      "journal": null,
+      "type": "other",
+      "doi": "10.1093/nar/gkaf1175",
+      "url": "https://doi.org/10.1093/nar/gkaf1175"
+    },
+    {
+      "title": "Genetic variants and phenotypic data curated for the CAGI6 intellectual disability panel challenge",
+      "year": 2025,
+      "journal": "HUMAN GENETICS",
+      "type": "journal-article",
+      "doi": "10.1007/s00439-025-02733-1",
+      "url": "https://doi.org/10.1007/s00439-025-02733-1"
+    },
+    {
+      "title": "GeomeTRe: accurate calculation of geometrical descriptors of tandem repeat proteins",
+      "year": 2025,
+      "journal": "Bioinformatics",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btaf395",
+      "url": "https://doi.org/10.1093/bioinformatics/btaf395"
+    },
+    {
+      "title": "GeomeTRe: accurate calculation of geometrical descriptors of tandem repeat proteins",
+      "year": 2025,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.1101/2025.04.24.650440",
+      "url": "https://doi.org/10.1101/2025.04.24.650440"
+    },
+    {
+      "title": "InterPro: the protein sequence classification resource in 2025",
+      "year": 2025,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkae1082",
+      "url": "https://doi.org/10.1093/nar/gkae1082"
+    },
+    {
+      "title": "MOBIDB in 2025: integrating ensemble properties and function annotations for intrinsically disordered proteins",
+      "year": 2025,
+      "journal": "Nucleic Acids Research",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkae969",
+      "url": "https://doi.org/10.1093/nar/gkae969"
+    },
+    {
+      "title": "MobiDB-lite 4.0: faster prediction of intrinsic protein disorder and structural compactness",
+      "year": 2025,
+      "journal": "Bioinformatics",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btaf297",
+      "url": "https://doi.org/10.1093/bioinformatics/btaf297"
+    },
+    {
+      "title": "PredIDR: Accurate prediction of protein intrinsic disorder regions using deep convolutional neural network",
+      "year": 2025,
+      "journal": "INTERNATIONAL JOURNAL OF BIOLOGICAL MACROMOLECULES",
+      "type": "journal-article",
+      "doi": "10.1016/j.ijbiomac.2024.137665",
+      "url": "https://doi.org/10.1016/j.ijbiomac.2024.137665"
+    },
+    {
+      "title": "Best practices for the manual curation of intrinsically disordered proteins in DisProt",
+      "year": 2024,
+      "journal": "DATABASE-THE JOURNAL OF BIOLOGICAL DATABASES AND CURATION",
+      "type": "journal-article",
+      "doi": "10.1093/database/baae009",
+      "url": "https://doi.org/10.1093/database/baae009"
+    },
+    {
+      "title": "CAFA-evaluator: a Python tool for benchmarking ontological classification methods",
+      "year": 2024,
+      "journal": "BIOINFORMATICS ADVANCES",
+      "type": "journal-article",
+      "doi": "10.1093/bioadv/vbae043",
+      "url": "https://doi.org/10.1093/bioadv/vbae043"
+    },
+    {
+      "title": "CAFA-evaluator: A Python Tool for Benchmarking Ontological Classification Methods",
+      "year": 2024,
+      "journal": "Arxiv",
+      "type": "journal-article",
+      "doi": null,
+      "url": "https://orcid.org/0000-0001-8210-2390/work/227334322"
+    },
+    {
+      "title": "DOME Registry: implementing community-wide recommendations for reporting supervised machine learning in biology",
+      "year": 2024,
+      "journal": "GIGASCIENCE",
+      "type": "journal-article",
+      "doi": "10.1093/gigascience/giae094",
+      "url": "https://doi.org/10.1093/gigascience/giae094"
+    },
+    {
+      "title": "DOME Registry: Implementing community-wide recommendations for reporting supervised machine learning in biology",
+      "year": 2024,
+      "journal": "Arxiv",
+      "type": "journal-article",
+      "doi": null,
+      "url": "https://orcid.org/0000-0001-8210-2390/work/227334317"
+    },
+    {
+      "title": "DRMAAtic: dramatically improve your cluster potential",
+      "year": 2024,
+      "journal": "Bioinformatics Advances",
+      "type": "journal-article",
+      "doi": "10.1093/bioadv/vbaf112",
+      "url": "https://doi.org/10.1093/bioadv/vbaf112"
+    },
+    {
+      "title": "PredIDR: Accurate prediction of protein intrinsic disorder regions using deep convolutional neural network",
+      "year": 2024,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.1101/2024.07.24.604908",
+      "url": "https://doi.org/10.1101/2024.07.24.604908"
+    },
+    {
+      "title": "RING 4.0: faster residue interaction networks with novel interaction types across over 35,000 different chemical structures",
+      "year": 2024,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkae337",
+      "url": "https://doi.org/10.1093/nar/gkae337"
+    },
+    {
+      "title": "Searching and Using MobiDB Resource 6 to Explore Predictions and Annotations for Intrinsically Disordered Proteins",
+      "year": 2024,
+      "journal": "CURRENT PROTOCOLS",
+      "type": "journal-article",
+      "doi": "10.1002/cpz1.70077",
+      "url": "https://doi.org/10.1002/cpz1.70077"
+    },
+    {
+      "title": "STRPsearch: fast detection of structured tandem repeat proteins",
+      "year": 2024,
+      "journal": "Bioinformatics",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btae690",
+      "url": "https://doi.org/10.1093/bioinformatics/btae690"
+    },
+    {
+      "title": "STRPsearch: fast detection of structured tandem repeat proteins",
+      "year": 2024,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.1101/2024.07.10.602726",
+      "url": "https://doi.org/10.1101/2024.07.10.602726"
+    },
+    {
+      "title": "A STRP-ed definition of Structured Tandem Repeats in Proteins",
+      "year": 2023,
+      "journal": "JOURNAL OF STRUCTURAL BIOLOGY",
+      "type": "journal-article",
+      "doi": "10.1016/j.jsb.2023.108023",
+      "url": "https://doi.org/10.1016/j.jsb.2023.108023"
+    },
+    {
+      "title": "Best practices for the manual curation of Intrinsically Disordered Proteins in DisProt",
+      "year": 2023,
+      "journal": "Arxiv",
+      "type": "journal-article",
+      "doi": null,
+      "url": "https://orcid.org/0000-0001-8210-2390/work/227334323"
+    },
+    {
+      "title": "CAID prediction portal: a comprehensive service for predicting intrinsic disorder and binding regions in proteins",
+      "year": 2023,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkad430",
+      "url": "https://doi.org/10.1093/nar/gkad430"
+    },
+    {
+      "title": "Critical assessment of protein intrinsic disorder prediction (CAID) - Results of round 2",
+      "year": 2023,
+      "journal": "PROTEINS-STRUCTURE FUNCTION AND BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1002/prot.26582",
+      "url": "https://doi.org/10.1002/prot.26582"
+    },
+    {
+      "title": "DisProt in 2024: improving function annotation of intrinsically disordered proteins",
+      "year": 2023,
+      "journal": null,
+      "type": "other",
+      "doi": "10.1093/nar/gkad928",
+      "url": "https://doi.org/10.1093/nar/gkad928"
+    },
+    {
+      "title": "Minimum information guidelines for experiments structurally characterizing intrinsically disordered protein regions",
+      "year": 2023,
+      "journal": "NATURE METHODS",
+      "type": "journal-article",
+      "doi": "10.1038/s41592-023-01915-x",
+      "url": "https://doi.org/10.1038/s41592-023-01915-x"
+    },
+    {
+      "title": "MobiDB: 10 years of intrinsically disordered proteins",
+      "year": 2023,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkac1065",
+      "url": "https://doi.org/10.1093/nar/gkac1065"
+    },
+    {
+      "title": "PDB ProtVista: A reusable and open-source sequence feature viewer",
+      "year": 2023,
+      "journal": "bioRxiv",
+      "type": "journal-article",
+      "doi": "10.1101/2022.07.22.500790",
+      "url": "https://doi.org/10.1101/2022.07.22.500790"
+    },
+    {
+      "title": "RING-PyMOL: residue interaction networks of structural ensembles and molecular dynamics",
+      "year": 2023,
+      "journal": "BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btad260",
+      "url": "https://doi.org/10.1093/bioinformatics/btad260"
+    },
+    {
+      "title": "The repetitive structure of DNA clamps: An overlooked protein tandem repeat*",
+      "year": 2023,
+      "journal": "JOURNAL OF STRUCTURAL BIOLOGY",
+      "type": "journal-article",
+      "doi": "10.1016/j.jsb.2023.108001",
+      "url": "https://doi.org/10.1016/j.jsb.2023.108001"
+    },
+    {
+      "title": "3D-Beacons: decreasing the gap between protein sequences and structures through a federated network of protein structure data resources",
+      "year": 2022,
+      "journal": "GIGASCIENCE",
+      "type": "journal-article",
+      "doi": "10.1093/gigascience/giac118",
+      "url": "https://doi.org/10.1093/gigascience/giac118"
+    },
+    {
+      "title": "Databases for intrinsically disordered proteins",
+      "year": 2022,
+      "journal": "ACTA CRYSTALLOGRAPHICA SECTION D-STRUCTURAL BIOLOGY",
+      "type": "journal-article",
+      "doi": "10.1107/s2059798321012109",
+      "url": "https://doi.org/10.1107/s2059798321012109"
+    },
+    {
+      "title": "DisProt in 2022: improved quality and accessibility of protein intrinsic disorder annotation",
+      "year": 2022,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkab1082",
+      "url": "https://doi.org/10.1093/nar/gkab1082"
+    },
+    {
+      "title": "Editorial: Fuzzy Interactions: Many Facets of Protein Binding",
+      "year": 2022,
+      "journal": "FRONTIERS IN MOLECULAR BIOSCIENCES",
+      "type": "journal-article",
+      "doi": "10.3389/fmolb.2022.947215",
+      "url": "https://doi.org/10.3389/fmolb.2022.947215"
+    },
+    {
+      "title": "Exploring Manually Curated Annotations of Intrinsically Disordered Proteins with DisProt",
+      "year": 2022,
+      "journal": "CURRENT PROTOCOLS",
+      "type": "journal-article",
+      "doi": "10.1002/cpz1.484",
+      "url": "https://doi.org/10.1002/cpz1.484"
+    },
+    {
+      "title": "FuzDB: a new phase in understanding fuzzy interactions",
+      "year": 2022,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkab1060",
+      "url": "https://doi.org/10.1093/nar/gkab1060"
+    },
+    {
+      "title": "Intrinsic protein disorder and conditional folding in AlphaFoldDB",
+      "year": 2022,
+      "journal": "PROTEIN SCIENCE",
+      "type": "journal-article",
+      "doi": "10.1002/pro.4466",
+      "url": "https://doi.org/10.1002/pro.4466"
+    },
+    {
+      "title": "Intrinsic Protein Disorder, Conditional Folding and AlphaFold2",
+      "year": 2022,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.1101/2022.03.03.482768",
+      "url": "https://doi.org/10.1101/2022.03.03.482768"
+    },
+    {
+      "title": "Molecular Determinants of Selectivity in Disordered Complexes May Shed Light on Specificity in Protein Condensates",
+      "year": 2022,
+      "journal": "BIOMOLECULES",
+      "type": "journal-article",
+      "doi": "10.3390/biom12010092",
+      "url": "https://doi.org/10.3390/biom12010092"
+    },
+    {
+      "title": "PDBe-KB: collaboratively defining the biological context of structural data",
+      "year": 2022,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkab988",
+      "url": "https://doi.org/10.1093/nar/gkab988"
+    },
+    {
+      "title": "ProSeqViewer: an interactive, responsive and efficient TypeScript library for visualization of sequences and alignments in web applications",
+      "year": 2022,
+      "journal": "BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btab764",
+      "url": "https://doi.org/10.1093/bioinformatics/btab764"
+    },
+    {
+      "title": "RING 3.0: fast generation of probabilistic residue interaction networks from structural ensembles",
+      "year": 2022,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkac365",
+      "url": "https://doi.org/10.1093/nar/gkac365"
+    },
+    {
+      "title": "APICURON: a database to credit and acknowledge the work of biocurators",
+      "year": 2021,
+      "journal": "DATABASE-THE JOURNAL OF BIOLOGICAL DATABASES AND CURATION",
+      "type": "journal-article",
+      "doi": "10.1093/database/baab019",
+      "url": "https://doi.org/10.1093/database/baab019"
+    },
+    {
+      "title": "Critical assessment of protein intrinsic disorder prediction",
+      "year": 2021,
+      "journal": "NATURE METHODS",
+      "type": "journal-article",
+      "doi": "10.1038/s41592-021-01117-3",
+      "url": "https://doi.org/10.1038/s41592-021-01117-3"
+    },
+    {
+      "title": "Exploring Curated Conformational Ensembles of Intrinsically Disordered Proteins in the Protein Ensemble Database",
+      "year": 2021,
+      "journal": "CURRENT PROTOCOLS",
+      "type": "journal-article",
+      "doi": "10.1002/cpz1.192",
+      "url": "https://doi.org/10.1002/cpz1.192"
+    },
+    {
+      "title": "FLIPPER: Predicting and Characterizing Linear Interacting Peptides in the Protein Data Bank",
+      "year": 2021,
+      "journal": "JOURNAL OF MOLECULAR BIOLOGY",
+      "type": "journal-article",
+      "doi": "10.1016/j.jmb.2021.166900",
+      "url": "https://doi.org/10.1016/j.jmb.2021.166900"
+    },
+    {
+      "title": "MobiDB: intrinsically disordered proteins in 2021",
+      "year": 2021,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkaa1058",
+      "url": "https://doi.org/10.1093/nar/gkaa1058"
+    },
+    {
+      "title": "PED in 2021: a major update of the protein ensemble database for intrinsically disordered proteins",
+      "year": 2021,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkaa1021",
+      "url": "https://doi.org/10.1093/nar/gkaa1021"
+    },
+    {
+      "title": "RepeatsDB in 2021: improved data and extended classification for protein tandem repeat structures",
+      "year": 2021,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkaa1097",
+      "url": "https://doi.org/10.1093/nar/gkaa1097"
+    },
+    {
+      "title": "A novel approach to investigate the evolution of structured tandem repeat protein families by exon duplication",
+      "year": 2020,
+      "journal": "JOURNAL OF STRUCTURAL BIOLOGY",
+      "type": "journal-article",
+      "doi": "10.1016/j.jsb.2020.107608",
+      "url": "https://doi.org/10.1016/j.jsb.2020.107608"
+    },
+    {
+      "title": "Assessing predictors for new post translational modification sites: a case study on hydroxylation",
+      "year": 2020,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.1101/2020.02.17.952127",
+      "url": "https://doi.org/10.1101/2020.02.17.952127"
+    },
+    {
+      "title": "Assessing predictors for new post translational modification sites: A case study on hydroxylation",
+      "year": 2020,
+      "journal": "PLOS COMPUTATIONAL BIOLOGY",
+      "type": "journal-article",
+      "doi": "10.1371/journal.pcbi.1007967",
+      "url": "https://doi.org/10.1371/journal.pcbi.1007967"
+    },
+    {
+      "title": "DisProt: intrinsic protein disorder annotation in 2020",
+      "year": 2020,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkz975",
+      "url": "https://doi.org/10.1093/nar/gkz975"
+    },
+    {
+      "title": "Experimentally determined long intrinsically disordered protein regions are now abundant in the Protein Data Bank",
+      "year": 2020,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.1101/2020.02.17.952028",
+      "url": "https://doi.org/10.1101/2020.02.17.952028"
+    },
+    {
+      "title": "Experimentally Determined Long Intrinsically Disordered Protein Regions Are Now Abundant in the Protein Data Bank",
+      "year": 2020,
+      "journal": "INTERNATIONAL JOURNAL OF MOLECULAR SCIENCES",
+      "type": "journal-article",
+      "doi": "10.3390/ijms21124496",
+      "url": "https://doi.org/10.3390/ijms21124496"
+    },
+    {
+      "title": "Exploring Protein Intrinsic Disorder with MobiDB",
+      "year": 2020,
+      "journal": "INTRINSICALLY DISORDERED PROTEINS",
+      "type": "journal-article",
+      "doi": "10.1007/978-1-0716-0524-0_6",
+      "url": "https://doi.org/10.1007/978-1-0716-0524-0_6"
+    },
+    {
+      "title": "MobiDB-lite 3.0: fast consensus annotation of intrinsic disorder flavors in proteins",
+      "year": 2020,
+      "journal": "BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btaa1045",
+      "url": "https://doi.org/10.1093/bioinformatics/btaa1045"
+    },
+    {
+      "title": "PlaToLoCo: the first web meta-server for visualization and annotation of low complexity regions in proteins",
+      "year": 2020,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkaa339",
+      "url": "https://doi.org/10.1093/nar/gkaa339"
+    },
+    {
+      "title": "The E3 ubiquitin-protein ligase MDM2 is a novel interactor of the von Hippel-Lindau tumor suppressor",
+      "year": 2020,
+      "journal": "SCIENTIFIC REPORTS",
+      "type": "journal-article",
+      "doi": "10.1038/s41598-020-72683-3",
+      "url": "https://doi.org/10.1038/s41598-020-72683-3"
+    },
+    {
+      "title": "The E3 ubiquitin-protein ligase MDM2 is a novel interactor of the von Hippel-Lindau tumor suppressor",
+      "year": 2020,
+      "journal": null,
+      "type": "preprint",
+      "doi": "10.1101/2020.04.28.066084",
+      "url": "https://doi.org/10.1101/2020.04.28.066084"
+    },
+    {
+      "title": "The Feature-Viewer: a visualization tool for positional annotations on a sequence",
+      "year": 2020,
+      "journal": "BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btaa055",
+      "url": "https://doi.org/10.1093/bioinformatics/btaa055"
+    },
+    {
+      "title": "INGA 2.0: improving protein function prediction for the dark proteome",
+      "year": 2019,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkz375",
+      "url": "https://doi.org/10.1093/nar/gkz375"
+    },
+    {
+      "title": "The CAFA challenge reports improved protein function prediction and new functional annotations for hundreds of genes through experimental screens",
+      "year": 2019,
+      "journal": "GENOME BIOLOGY",
+      "type": "journal-article",
+      "doi": "10.1186/s13059-019-1835-8",
+      "url": "https://doi.org/10.1186/s13059-019-1835-8"
+    },
+    {
+      "title": "The Pfam protein families database in 2019",
+      "year": 2019,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gky995",
+      "url": "https://doi.org/10.1093/nar/gky995"
+    },
+    {
+      "title": "A comprehensive assessment of long intrinsic protein disorder from the DisProt database",
+      "year": 2018,
+      "journal": "BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btx590",
+      "url": "https://doi.org/10.1093/bioinformatics/btx590"
+    },
+    {
+      "title": "Mobi 2.0: an improved method to define intrinsic disorder, mobility and linear binding regions in protein structures",
+      "year": 2018,
+      "journal": "BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btx592",
+      "url": "https://doi.org/10.1093/bioinformatics/btx592"
+    },
+    {
+      "title": "MobiDB 3.0: more annotations for intrinsic disorder, conformational diversity and interactions in proteins",
+      "year": 2018,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkx1071",
+      "url": "https://doi.org/10.1093/nar/gkx1071"
+    },
+    {
+      "title": "PhytoTypeDB: a database of plant protein inter-cultivar variability and function",
+      "year": 2018,
+      "journal": "DATABASE-THE JOURNAL OF BIOLOGICAL DATABASES AND CURATION",
+      "type": "journal-article",
+      "doi": "10.1093/database/bay125",
+      "url": "https://doi.org/10.1093/database/bay125"
+    },
+    {
+      "title": "RepeatsDB-lite: a web server for unit annotation of tandem repeat proteins",
+      "year": 2018,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gky360",
+      "url": "https://doi.org/10.1093/nar/gky360"
+    },
+    {
+      "title": "Where differences resemble: sequence-feature analysis in curated databases of intrinsically disordered proteins",
+      "year": 2018,
+      "journal": "DATABASE-THE JOURNAL OF BIOLOGICAL DATABASES AND CURATION",
+      "type": "journal-article",
+      "doi": "10.1093/database/bay127",
+      "url": "https://doi.org/10.1093/database/bay127"
+    },
+    {
+      "title": "A community proposal to integrate proteomics activities in ELIXIR",
+      "year": 2017,
+      "journal": "F1000Research",
+      "type": "journal-article",
+      "doi": "10.12688/f1000research.11751.1",
+      "url": "https://doi.org/10.12688/f1000research.11751.1"
+    },
+    {
+      "title": "DisProt 7.0: a major update of the database of disordered proteins",
+      "year": 2017,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkw1056",
+      "url": "https://doi.org/10.1093/nar/gkw1056"
+    },
+    {
+      "title": "DisProt 7.0: a major update of the database of disordered proteins (vol 45, pg D219, 2017)",
+      "year": 2017,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkw1279",
+      "url": "https://doi.org/10.1093/nar/gkw1279"
+    },
+    {
+      "title": "FELLS: fast estimator of latent local structure",
+      "year": 2017,
+      "journal": "BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btx085",
+      "url": "https://doi.org/10.1093/bioinformatics/btx085"
+    },
+    {
+      "title": "InterPro in 2017-beyond protein family and domain annotations",
+      "year": 2017,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkw1107",
+      "url": "https://doi.org/10.1093/nar/gkw1107"
+    },
+    {
+      "title": "MobiDB-lite: fast and highly specific consensus prediction of intrinsic disorder in proteins",
+      "year": 2017,
+      "journal": "BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btx015",
+      "url": "https://doi.org/10.1093/bioinformatics/btx015"
+    },
+    {
+      "title": "RepeatsDB 2.0: improved annotation, classification, search and visualization of repeat protein structures",
+      "year": 2017,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkw1136",
+      "url": "https://doi.org/10.1093/nar/gkw1136"
+    },
+    {
+      "title": "RepeatsDB 2.0: improved annotation, classification, search and visualization of repeat protein structures (vol 45, pg D308, 2016)",
+      "year": 2017,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkw1268",
+      "url": "https://doi.org/10.1093/nar/gkw1268"
+    },
+    {
+      "title": "Simultaneous quantification of protein order and disorder",
+      "year": 2017,
+      "journal": "NATURE CHEMICAL BIOLOGY",
+      "type": "journal-article",
+      "doi": "10.1038/nchembio.2331",
+      "url": "https://doi.org/10.1038/nchembio.2331"
+    },
+    {
+      "title": "SODA: prediction of protein solubility from disorder and aggregation propensity",
+      "year": 2017,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkx412",
+      "url": "https://doi.org/10.1093/nar/gkx412"
+    },
+    {
+      "title": "An expanded evaluation of protein function prediction methods shows an improvement in accuracy",
+      "year": 2016,
+      "journal": "GENOME BIOLOGY",
+      "type": "journal-article",
+      "doi": "10.1186/s13059-016-1037-6",
+      "url": "https://doi.org/10.1186/s13059-016-1037-6"
+    },
+    {
+      "title": "An expanded evaluation of protein function prediction methods shows an improvement in accuracy",
+      "year": 2016,
+      "journal": "Arxiv",
+      "type": "journal-article",
+      "doi": null,
+      "url": "https://orcid.org/0000-0001-8210-2390/work/227334383"
+    },
+    {
+      "title": "Identification of repetitive units in protein structures with ReUPred",
+      "year": 2016,
+      "journal": "AMINO ACIDS",
+      "type": "journal-article",
+      "doi": "10.1007/s00726-016-2187-2",
+      "url": "https://doi.org/10.1007/s00726-016-2187-2"
+    },
+    {
+      "title": "Large-scale analysis of intrinsic disorder flavors and associated functions in the protein sequence universe",
+      "year": 2016,
+      "journal": "PROTEIN SCIENCE",
+      "type": "journal-article",
+      "doi": "10.1002/pro.3041",
+      "url": "https://doi.org/10.1002/pro.3041"
+    },
+    {
+      "title": "The RING 2.0 web server for high quality residue interaction networks",
+      "year": 2016,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkw315",
+      "url": "https://doi.org/10.1093/nar/gkw315"
+    },
+    {
+      "title": "VHLdb: A database of von Hippel-Lindau protein interactors and mutations",
+      "year": 2016,
+      "journal": "SCIENTIFIC REPORTS",
+      "type": "journal-article",
+      "doi": "10.1038/srep31128",
+      "url": "https://doi.org/10.1038/srep31128"
+    },
+    {
+      "title": "INGA: protein function prediction combining interaction networks, domain assignments and sequence similarity",
+      "year": 2015,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkv523",
+      "url": "https://doi.org/10.1093/nar/gkv523"
+    },
+    {
+      "title": "Protein function prediction using guilty by association from interaction networks",
+      "year": 2015,
+      "journal": "AMINO ACIDS",
+      "type": "journal-article",
+      "doi": "10.1007/s00726-015-2049-3",
+      "url": "https://doi.org/10.1007/s00726-015-2049-3"
+    },
+    {
+      "title": "Protein sequence annotation by means of community detection",
+      "year": 2015,
+      "journal": "Current Bioinformatics",
+      "type": "journal-article",
+      "doi": null,
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-84930518283&partnerID=MN8TOARS"
+    },
+    {
+      "title": "Protein Sequence Annotation by Means of Community Detection",
+      "year": 2015,
+      "journal": "CURRENT BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.2174/157489361002150518122954",
+      "url": "https://doi.org/10.2174/157489361002150518122954"
+    },
+    {
+      "title": "The Victor C plus plus library for protein representation and advanced manipulation",
+      "year": 2015,
+      "journal": "BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1093/bioinformatics/btu773",
+      "url": "https://doi.org/10.1093/bioinformatics/btu773"
+    },
+    {
+      "title": "Mapping and annotating obesity-related genes in pig and human genomes",
+      "year": 2014,
+      "journal": null,
+      "type": "journal-article",
+      "doi": null,
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-84903728406&partnerID=MN8TOARS"
+    },
+    {
+      "title": "Mapping and Annotating Obesity-Related Genes in Pig And Human Genomes",
+      "year": 2014,
+      "journal": "PROTEIN AND PEPTIDE LETTERS",
+      "type": "journal-article",
+      "doi": null,
+      "url": "https://orcid.org/0000-0001-8210-2390/work/227334389"
+    },
+    {
+      "title": "Mapping and annotating obesity-related genes in pig and human genomes.",
+      "year": 2014,
+      "journal": null,
+      "type": "journal-article",
+      "doi": "10.2174/09298665113209990053",
+      "url": "https://doi.org/10.2174/09298665113209990053"
+    },
+    {
+      "title": "RepeatsDB: a database of tandem repeat protein structures",
+      "year": 2014,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkt1175",
+      "url": "https://doi.org/10.1093/nar/gkt1175"
+    },
+    {
+      "title": "A large-scale evaluation of computational protein function prediction",
+      "year": 2013,
+      "journal": "NATURE METHODS",
+      "type": "journal-article",
+      "doi": "10.1038/nmeth.2340",
+      "url": "https://doi.org/10.1038/nmeth.2340"
+    },
+    {
+      "title": "Community Detection within Clusters Helps Large Scale Protein Annotation <i>Preliminary Results of Modularity Maximization for the BAR</i> plus <i>Database</i>",
+      "year": 2013,
+      "journal": "BIOINFORMATICS 2013: PROCEEDINGS OF THE INTERNATIONAL CONFERENCE ON BIOINFORMATICS MODELS, METHODS AND ALGORITHMS",
+      "type": "journal-article",
+      "doi": null,
+      "url": "https://orcid.org/0000-0001-8210-2390/work/227334396"
+    },
+    {
+      "title": "Community detection within clusters helps large scale protein annotation: Preliminary results of modularity maximization for the bar+ database",
+      "year": 2013,
+      "journal": null,
+      "type": "conference-paper",
+      "doi": null,
+      "url": "http://www.scopus.com/inward/record.url?eid=2-s2.0-84877996212&partnerID=MN8TOARS"
+    },
+    {
+      "title": "Extended and Robust Protein Sequence Annotation over Conservative Nonhierarchical Clusters: The Case Study of the ABC Transporters",
+      "year": 2013,
+      "journal": "ACM JOURNAL ON EMERGING TECHNOLOGIES IN COMPUTING SYSTEMS",
+      "type": "journal-article",
+      "doi": "10.1145/2504729",
+      "url": "https://doi.org/10.1145/2504729"
+    },
+    {
+      "title": "FFPred 2.0: Improved Homology-Independent Prediction of Gene Ontology Terms for Eukaryotic Protein Sequences",
+      "year": 2013,
+      "journal": "PLOS ONE",
+      "type": "journal-article",
+      "doi": "10.1371/journal.pone.0063754",
+      "url": "https://doi.org/10.1371/journal.pone.0063754"
+    },
+    {
+      "title": "How to inherit statistically validated annotation within BAR plus protein clusters",
+      "year": 2013,
+      "journal": "BMC BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1186/1471-2105-14-s3-s4",
+      "url": "https://doi.org/10.1186/1471-2105-14-s3-s4"
+    },
+    {
+      "title": "Protein Sequence Annotation by means of Community Detection",
+      "year": 2013,
+      "journal": "PROCEEDINGS IWBBIO 2013: INTERNATIONAL WORK-CONFERENCE ON BIOINFORMATICS AND BIOMEDICAL ENGINEERING",
+      "type": "journal-article",
+      "doi": null,
+      "url": "https://orcid.org/0000-0001-8210-2390/work/227334397"
+    },
+    {
+      "title": "SUS-BAR: a database of pig proteins with statistically validated structural and functional annotation",
+      "year": 2013,
+      "journal": "DATABASE-THE JOURNAL OF BIOLOGICAL DATABASES AND CURATION",
+      "type": "journal-article",
+      "doi": "10.1093/database/bat065",
+      "url": "https://doi.org/10.1093/database/bat065"
+    },
+    {
+      "title": "Machine-learning methods to predict protein interaction sites in folded proteins",
+      "year": 2012,
+      "journal": null,
+      "type": "book",
+      "doi": "10.1007/978-3-642-35686-5_11",
+      "url": "https://doi.org/10.1007/978-3-642-35686-5_11"
+    },
+    {
+      "title": "The human \"magnesome\": detecting magnesium binding sites on human proteins",
+      "year": 2012,
+      "journal": "BMC BIOINFORMATICS",
+      "type": "journal-article",
+      "doi": "10.1186/1471-2105-13-s14-s10",
+      "url": "https://doi.org/10.1186/1471-2105-13-s14-s10"
+    },
+    {
+      "title": "BAR-PLUS: the Bologna Annotation Resource Plus for functional and structural annotation of protein sequences",
+      "year": 2011,
+      "journal": "NUCLEIC ACIDS RESEARCH",
+      "type": "journal-article",
+      "doi": "10.1093/nar/gkr292",
+      "url": "https://doi.org/10.1093/nar/gkr292"
+    },
+    {
+      "title": "Extended and robust protein sequence annotation over conservative non hierarchical clusters. The Bologna Annotation Resource v 2.0",
+      "year": 2010,
+      "journal": "JOURNAL OF BIOTECHNOLOGY",
+      "type": "journal-article",
+      "doi": "10.1016/j.jbiotec.2010.09.908",
+      "url": "https://doi.org/10.1016/j.jbiotec.2010.09.908"
+    },
+    {
+      "title": "Unconventional training for neural network predictions of inter-residue contacts",
+      "year": 2009,
+      "journal": "Computing Frontiers 2009 - Proceedings of the Conference and Co-Located Workshops, CompBio 2009",
+      "type": "conference-paper",
+      "doi": "10.1145/1531780.1531785",
+      "url": "https://doi.org/10.1145/1531780.1531785"
+    },
+    {
+      "title": "Unconventional Training for Neural Network Predictions of Inter-Residue Contacts",
+      "year": 2009,
+      "journal": "COMPBIO09: BREAKING FRONTIERS OF COMPUTATIONAL BIOLOGY",
+      "type": "journal-article",
+      "doi": null,
+      "url": "https://orcid.org/0000-0001-8210-2390/work/227334401"
+    },
+    {
+      "title": "Contributions to DisProt",
+      "year": null,
+      "journal": null,
+      "type": "data-set",
+      "doi": null,
+      "url": "https://orcid.org/0000-0001-8210-2390/work/156283409"
+    }
+  ]
+}

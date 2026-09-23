@@ -8,14 +8,7 @@ const {
   title,
   description = "Piovesan Lab studies how protein sequences encode disorder, conformational heterogeneity and context-dependent function at the University of Padua.",
 } = Astro.props;
-const links = [
-  "Research",
-  "People",
-  "Resources",
-  "Publications",
-  "Join",
-  "About",
-];
+const links = ["Research", "People", "Resources", "Publications", "Join"];
 ---
 
 <!doctype html>
@@ -35,7 +28,7 @@ const links = [
     <header class="site-header wrap">
       <a href="/" class="brand" aria-label="Piovesan Lab home">
         <img
-          src="/brand/piovesan-lab.png"
+          src="/brand/piovesan-lab-alternate.png"
           alt="Piovesan Lab"
           width="1659"
           height="948"
@@ -62,25 +55,31 @@ const links = [
     <main id="main">
       <slot />
     </main>
-    <footer class="wrap">
+    <footer class="wrap" id="contact">
       <div>
         <a href="/" class="brand brand-footer" aria-label="Piovesan Lab home">
           <img
-            src="/brand/piovesan-lab-tagline.png"
-            alt="Piovesan Lab — From sequence to function"
+            src="/brand/piovesan-lab-alternate.png"
+            alt="Piovesan Lab"
             width="1659"
             height="948"
             loading="lazy"
           />
         </a>
       </div>
+      <address>
+        <p>
+          Department of Biomedical Sciences, University of Padua · Padua, Italy
+        </p>
+        <p>
+          For collaborations, student projects and research opportunities,
+          contact Damiano Piovesan.
+        </p>
+        <a href="mailto:damiano.piovesan@unipd.it">
+          damiano.piovesan@unipd.it ↗
+        </a>
+      </address>
       <div>
-        Department of Biomedical Sciences
-        <br />
-        University of Padua · Italy
-      </div>
-      <div>
-        <a href="/about/#contact">Get in touch ↗</a>
         <p class="small">© {new Date().getFullYear()} Piovesan Lab</p>
       </div>
     </footer>

@@ -2,8 +2,18 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
+const roleOrder: Record<string, number> = {
+  "Associate Professor of Biochemistry": 0,
+  Postdoc: 1,
+  "PhD student": 2,
+  Postgraduate: 3,
+  "MSc student": 4,
+};
 const people = (await getCollection("people")).sort(
-  (a, b) => a.data.order - b.data.order,
+  (a, b) =>
+    (roleOrder[a.data.role] ?? 99) - (roleOrder[b.data.role] ?? 99) ||
+    a.data.order - b.data.order ||
+    a.data.name.localeCompare(b.data.name),
 );
 ---
 
@@ -11,7 +21,7 @@ const people = (await getCollection("people")).sort(
   <div class="wrap">
     <PageIntro
       label="People"
-      title="Connected by curiosity."
+      title="People"
       lead="We are a computational biology research group at the Department of Biomedical Sciences, University of Padua."
     />
     {await Promise.all(
@@ -38,7 +48,7 @@ const people = (await getCollection("people")).sort(
       }),
     )}
     <section class="content-section">
-      <h2>Make your next question ours.</h2>
+      <h2>Join the lab</h2>
       <p>
         Our interests span bioinformatics, molecular biology, data science and
         software development, connected by a curiosity about proteins that

@@ -3,13 +3,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import PublicationFeature from "../components/PublicationFeature.astro";
 import publications from "../data/selected-publications.json";
+import archive from "../data/orcid-publications.json";
+const years = [...new Set(archive.publications.map((p) => p.year))];
 ---
 
 <BaseLayout title="Publications">
   <div class="wrap">
     <PageIntro
       label="Publications"
-      title="The work behind the questions."
+      title="Publications"
       lead="Selected research connecting protein disorder, biological evidence and dynamic function."
     />
     <section class="publication-list" aria-label="Selected publications">
@@ -17,15 +19,54 @@ import publications from "../data/selected-publications.json";
         <PublicationFeature publication={publication} />
       ))}
     </section>
-    <section class="content-section">
-      <h2>Explore further</h2>
+    <section
+      class="content-section publication-archive"
+      aria-labelledby="all-publications"
+    >
+      <h2 id="all-publications">All publications</h2>
       <p>
-        Find additional publications and research activity through Damiano
-        Piovesan’s University of Padua profile.
+        {archive.publications.length} public works from
+        <a href={`https://orcid.org/${archive.orcid}`}>
+          Damiano Piovesan’s ORCID
+        </a>
+        , including preprints. Coverage reflects the public ORCID record.
       </p>
-      <a href="https://research.biomed.unipd.it/faculty-pages/damiano-piovesan">
-        University research profile ↗
-      </a>
+      <p class="small">
+        List updated{" "}
+        <time datetime={archive.updatedAt}>
+          {new Date(archive.updatedAt).toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
+          })}
+        </time>
+        .
+      </p>
+      {years.map((year) => (
+        <section
+          class="publication-year"
+          aria-labelledby={`year-${year ?? "undated"}`}
+        >
+          <h3 id={`year-${year ?? "undated"}`}>{year ?? "Undated"}</h3>
+          <ul>
+            {archive.publications
+              .filter((p) => p.year === year)
+              .map((p) => (
+                <li>
+                  <h4>
+                    <a href={p.url}>{p.title}</a>
+                  </h4>
+                  <p class="small">
+                    {[p.journal, p.type.replaceAll("-", " ")]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
     </section>
   </div>
 </BaseLayout>

@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Ensemble from "../components/Ensemble.astro";
 import ResearchCards from "../components/ResearchCards.astro";
 import PublicationFeature from "../components/PublicationFeature.astro";
+import { featuredRepositories } from "../data/resources";
 import publications from "../data/selected-publications.json";
 ---
 
@@ -14,9 +15,9 @@ import publications from "../data/selected-publications.json";
     <div class="hero-grid">
       <div>
         <h1>
-          Computational biology of <em>dynamic proteins.</em>
+          Computational biology of <em>dynamic proteins</em>
         </h1>
-        <p class="tagline">From sequence to dynamic function.</p>
+        <p class="tagline">From sequence to dynamic function</p>
         <a class="button" href="/research/">
           Explore our research <span>↗</span>
         </a>
@@ -24,7 +25,7 @@ import publications from "../data/selected-publications.json";
       <Ensemble />
     </div>
     <div class="hero-bottom">
-      <span>BEYOND A SINGLE STRUCTURE</span>
+      <span>PROTEIN DISORDER AND FUNCTION</span>
       <p>
         We study how protein sequences encode disorder, conformational
         heterogeneity and context-dependent function, and how these mechanisms
@@ -39,17 +40,11 @@ import publications from "../data/selected-publications.json";
     <div class="section-heading">
       <div>
         <p class="eyebrow">01 / RESEARCH</p>
-        <h2>
-          One question.
-          <br />
-          Three connected directions.
-        </h2>
+        <h2>Research areas</h2>
       </div>
       <p>
-        How does sequence encode dynamic function?
-        <br />
-        We combine biological data, experimental evidence and machine learning
-        to find out.
+        How does sequence encode dynamic function? We combine biological data,
+        experimental evidence and machine learning to find out.
       </p>
     </div>
     <ResearchCards />
@@ -58,11 +53,7 @@ import publications from "../data/selected-publications.json";
     <div class="wrap approach-grid">
       <div>
         <p class="eyebrow">02 / OUR APPROACH</p>
-        <h2>
-          Biology is dynamic.
-          <br />
-          Our thinking is, too.
-        </h2>
+        <h2>Computational methods and biological data</h2>
       </div>
       <div>
         <p class="flow">
@@ -86,24 +77,20 @@ import publications from "../data/selected-publications.json";
     <div class="section-heading">
       <div>
         <p class="eyebrow">03 / SHARED SCIENCE</p>
-        <h2>Built for the community.</h2>
+        <h2>Software, databases and benchmarks</h2>
       </div>
       <a class="text-link" href="/resources/">
         Explore our resources ↗
       </a>
     </div>
     <div class="resource-strip">
-      {[
-        ["MobiDB", "Protein disorder at scale"],
-        ["DisProt", "Curated experimental evidence"],
-        ["CAID", "Critical assessment of predictions"],
-      ].map(([name, text]) => (
-        <a href="/resources/">
+      {featuredRepositories.map((r) => (
+        <a href={`/resources/#${r.name.toLowerCase()}`}>
           <h3>
-            {name}
+            {r.name}
             <span>↗</span>
           </h3>
-          <p>{text}</p>
+          <p>{r.summary}</p>
         </a>
       ))}
     </div>
@@ -112,7 +99,7 @@ import publications from "../data/selected-publications.json";
     <div class="section-heading">
       <div>
         <p class="eyebrow">04 / PUBLICATION HIGHLIGHT</p>
-        <h2>A closer look at our work.</h2>
+        <h2>Selected publication</h2>
       </div>
       <a class="text-link" href="/publications/">
         Explore publications ↗
@@ -122,8 +109,8 @@ import publications from "../data/selected-publications.json";
   </section>
   <section class="join-band wrap">
     <div>
-      <p class="eyebrow">SCIENCE STARTS WITH CURIOSITY</p>
-      <h2>Explore the possibilities with us.</h2>
+      <p class="eyebrow">STUDENTS AND RESEARCHERS</p>
+      <h2>Join the lab</h2>
       <p>Interested in proteins, biological data or machine learning?</p>
     </div>
     <a class="button" href="/join/">
