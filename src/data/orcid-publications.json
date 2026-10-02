@@ -1,6 +1,6 @@
 {
   "orcid": "0000-0001-8210-2390",
-  "updatedAt": "2026-09-21T12:40:46.152Z",
+  "updatedAt": "2026-10-02T11:10:16.319Z",
   "publications": [
     {
       "title": "Advances in Protein Function Prediction from the Fifth CAFA Challenge",
@@ -9,6 +9,14 @@
       "type": "preprint",
       "doi": "10.64898/2026.04.27.716980",
       "url": "https://doi.org/10.64898/2026.04.27.716980"
+    },
+    {
+      "title": "Bluues2: An enhanced web server for fast and accurate electrostatic analysis of proteins and protein complexes",
+      "year": 2026,
+      "journal": "Protein Science",
+      "type": "journal-article",
+      "doi": "10.1002/pro.70815",
+      "url": "https://doi.org/10.1002/pro.70815"
     },
     {
       "title": "Critical Assessment of Protein Intrinsic Disorder Round 3 ‐ Predicting Disorder in the Era of Protein Language Models",
