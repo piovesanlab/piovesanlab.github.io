@@ -1,6 +1,6 @@
 {
   "orcid": "0000-0001-8210-2390",
-  "updatedAt": "2026-10-28T11:25:30.971Z",
+  "updatedAt": "2026-11-11T12:48:16.721Z",
   "publications": [
     {
       "title": "Advances in Protein Function Prediction from the Fifth CAFA Challenge",
@@ -37,8 +37,8 @@
     {
       "title": "MobiDB in 2027: machine-actionable access to intrinsic protein disorder knowledge",
       "year": 2026,
-      "journal": null,
-      "type": "other",
+      "journal": "Nucleic Acids Research",
+      "type": "journal-article",
       "doi": "10.1093/nar/gkag1204",
       "url": "https://doi.org/10.1093/nar/gkag1204"
     },
