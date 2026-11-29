@@ -1,59 +1,236 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
+import ResourceIcon from "../components/ResourceIcon.astro";
+import FundingSignature from "../components/FundingSignature.astro";
 import { pillars } from "../data/research";
+import { ledSoftware, contributedSoftware } from "../data/resources";
+
+const publicationFilter = (tag) => `/publications/?tag=${encodeURIComponent(tag)}`;
+const resourceIconKind = (resource) => resource.href.includes("github.com") ? "github" : resource.kind === "database" ? "database" : resource.kind === "project" ? "project" : "website";
+const relatedBySection = {
+  "dynamic-states": {
+    publications: ["Protein disorder", "Interactions", "Structure & ensembles"],
+    resources: [
+      { label: "MobiDB", href: "https://mobidb.org/", kind: "database" },
+      { label: "LIPNet", href: "https://github.com/BioComputingUP/LIPNet", kind: "tool" },
+      { label: "AlphaFold-disorder", href: "https://github.com/BioComputingUP/AlphaFold-disorder", kind: "tool" },
+    ],
+  },
+  evidence: {
+    publications: ["CAID", "CAFA & function prediction"],
+    resources: [
+      { label: "CAID portal", href: "https://caid.idpcentral.org/portal", kind: "benchmark" },
+      { label: "CAFA-evaluator", href: "https://github.com/BioComputingUP/CAFA-evaluator", kind: "tool" },
+    ],
+  },
+  disease: {
+    publications: ["Cancer"],
+    resources: [{ label: "AIRC project", href: "#airc-project", kind: "project" }],
+  },
+};
 ---
 
 <BaseLayout title="Research">
-  <div class="wrap">
-    <PageIntro
-      label="Research"
-      title="Research"
-      lead="We study protein disorder, evaluate computational predictions and investigate how sequence variation affects protein function."
-    />
-    {pillars.map((p, i) => (
-      <section class="content-section" id={p.id}>
-        <span class="number">0{i + 1}</span>
-        <h2>{p.title}</h2>
-        <p>{p.description}</p>
-        <p class="tags">{p.tags}</p>
-        {p.id === "evidence" && (
-          <div id="cafa">
-            <h3>CAFA: assessing protein function prediction</h3>
-            <p>
-              The Critical Assessment of protein Function Annotation (CAFA)
-              evaluates computational predictions against experimental
-              annotations collected after predictions are submitted. This
-              community benchmark tests how well methods assign biological
-              functions to proteins.
-            </p>
-            <p>
-              Our CAFA-evaluator software implements ontology-aware evaluation,
-              including Gene Ontology benchmarks. The CAFA 5 and CAFA 6 protein
-              function prediction challenges on Kaggle connect this assessment
-              with a broad machine learning community.
-            </p>
-            <div class="resource-links">
-              <a href="https://biofunctionprediction.org/cafa/">About CAFA ↗</a>
-              <a href="https://www.kaggle.com/competitions/cafa-5-protein-function-prediction">
-                CAFA 5 on Kaggle ↗
-              </a>
-              <a href="https://www.kaggle.com/competitions/cafa-6-protein-function-prediction">
-                CAFA 6 on Kaggle ↗
-              </a>
-              <a href="https://github.com/BioComputingUP/CAFA-evaluator">
-                CAFA-evaluator on GitHub ↗
-              </a>
+  <div class="wrap research-layout">
+    <PageIntro label="Research" />
+    <nav class="research-sidebar" aria-label="Research sections">
+      {pillars.map((p) => (
+        <>
+          <a href={`#${p.id}`}>{p.title}</a>
+          {p.id === "evidence" && <>
+            <a class="research-sidebar-subitem" href="#cafa">CAFA</a>
+            <a class="research-sidebar-subitem" href="#caid">CAID</a>
+          </>}
+        </>
+      ))}
+      <a href="#software-work">Software</a>
+      <a href="#community-work">Community work</a>
+      <a href="#funded-projects">Funded projects</a>
+      <a class="research-sidebar-subitem" href="#airc-project">AIRC</a>
+      <a class="research-sidebar-subitem" href="#prin-project">PRIN · PLANS</a>
+    </nav>
+    <div class="research-content">
+      <div class="research-legend" aria-label="Link icons">
+        <span>Link icons</span>
+        <span><ResourceIcon kind="github" /> GitHub</span>
+        <span><b class="resource-icon">DB</b> Database</span>
+        <span><ResourceIcon kind="website" /> Website</span>
+        <span><b class="resource-icon">P</b> Project</span>
+        <span><b class="resource-icon">PUB</b> Publications</span>
+        <span class="legend-color type-publication">Publication</span>
+        <span class="legend-color type-database">Database</span>
+        <span class="legend-color type-benchmark">Benchmark</span>
+        <span class="legend-color type-tool">Tool</span>
+        <span class="legend-color type-project">Project</span>
+      </div>
+      {pillars.map((p, i) => (
+        <section class="content-section research-section" id={p.id}>
+          <h2>{p.title}</h2>
+          <p>
+            {p.description} At the center of this work is the question: {p.question}
+            {" "}We also ask: {p.questions.join(" ")}
+          </p>
+          <p class="tags">{p.tags}</p>
+          <div class="research-links" aria-label={`Related publications and resources for ${p.title}`}>
+            {relatedBySection[p.id].publications.map((tag) => (
+              <a class="research-link type-publication" href={publicationFilter(tag)}><ResourceIcon kind="publication" />{tag}</a>
+            ))}
+            {relatedBySection[p.id].resources.map((resource) => (
+              <a class={`research-link type-${resource.kind}`} href={resource.href} title={resourceIconKind(resource) === "github" ? "GitHub repository" : resourceIconKind(resource) === "database" ? "Database" : resourceIconKind(resource) === "project" ? "Project" : "Website"}><ResourceIcon kind={resourceIconKind(resource)} />{resource.label}</a>
+            ))}
+          </div>
+          {p.id === "evidence" && (
+            <div id="cafa" class="research-subsection">
+              <h3>CAFA: assessing protein function prediction</h3>
+              <p>
+                The Critical Assessment of protein Function Annotation (CAFA)
+                evaluates computational predictions against experimental
+                annotations collected after predictions are submitted. This
+                community benchmark tests how well methods assign biological
+                functions to proteins.
+              </p>
+              <p>
+                Our CAFA-evaluator software implements ontology-aware evaluation,
+                including Gene Ontology benchmarks. The CAFA 5 and CAFA 6 protein
+                function prediction challenges on Kaggle connect this assessment
+                with a broad machine learning community.
+              </p>
+              <div class="research-links research-links-compact">
+                <a class="research-link type-benchmark" href="https://biofunctionprediction.org/cafa/"><ResourceIcon kind="website" />CAFA site</a>
+                <a class="research-link type-benchmark" href="https://www.kaggle.com/competitions/cafa-5-protein-function-prediction"><ResourceIcon kind="website" />CAFA 5 · Kaggle</a>
+                <a class="research-link type-benchmark" href="https://www.kaggle.com/competitions/cafa-6-protein-function-prediction"><ResourceIcon kind="website" />CAFA 6 · Kaggle</a>
+                <a class="research-link type-tool" href="https://github.com/BioComputingUP/CAFA-evaluator"><ResourceIcon kind="github" />CAFA-evaluator</a>
+              </div>
+            </div>
+            <div id="caid" class="research-subsection">
+              <h3>CAID: prediction portal and blind challenge</h3>
+              <p>
+                The CAID Prediction Portal lets researchers submit a protein sequence and compare disorder and binding predictions from methods assessed by the community. The CAID challenge is a blind benchmark of intrinsic-disorder and binding predictors, using curated reference data to compare their performance. Its assessment cycle is coordinated with CASP; the current CAID round is aligned with CASP17.
+              </p>
+              <div class="research-links research-links-compact">
+                <a class="research-link type-benchmark" href="https://caid.idpcentral.org/portal"><ResourceIcon kind="website" />Prediction portal</a>
+                <a class="research-link type-benchmark" href="https://caid.idpcentral.org/challenge"><ResourceIcon kind="website" />CAID challenge</a>
+                <a class="research-link type-tool" href="https://github.com/BioComputingUP/CAID"><ResourceIcon kind="github" />Assessment software</a>
+                <a class="research-link type-tool" href="https://github.com/BioComputingUP/caid-reference"><ResourceIcon kind="github" />Reference data</a>
+              </div>
+            </div>
+          )}
+        </section>
+      ))}
+      <section class="content-section research-section" id="software-work">
+        <p class="eyebrow">SOFTWARE AND RESEARCH CODE</p>
+        <h2>Research tools and contributions</h2>
+        <p>
+          My role varies across repositories and resources. I led or co-led MobiDB-lite, CAFA-evaluator, GeomeTRe, AlphaFold-disorder, FLIPPER, INGA, Bluues2 and FELLS, and provided scientific leadership for LIPNet and RING-PyMOL. The CAID assessment software and its reference repositories are grouped with the CAID benchmark above. Other software and web-server contributions are linked below.
+        </p>
+        <div class="software-list-group">
+          <h3>Led, co-led or provided scientific leadership</h3>
+          <div class="research-links research-links-compact">
+            {ledSoftware.map((resource) => (
+              <a class={`research-link type-${resource.type === "website" ? "website" : "tool"}`} href={resource.href}><ResourceIcon kind={resource.type} />{resource.label}</a>
+            ))}
+          </div>
+        </div>
+        <div class="software-list-group">
+          <h3>Contributed software and resources</h3>
+          <div class="research-links research-links-compact">
+            {contributedSoftware.map((resource) => (
+              <a class={`research-link type-${resource.type === "website" ? "website" : "tool"}`} href={resource.href}><ResourceIcon kind={resource.type} />{resource.label}</a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="content-section research-section" id="community-work">
+        <div class="community-work-heading">
+          <div>
+            <p class="eyebrow">COLLABORATIONS AND COMMUNITY WORK</p>
+            <h2>Shared infrastructure for IDP research</h2>
+          </div>
+          <div class="research-community-logos" aria-label="ELIXIR community affiliations">
+            <a href="https://elixir-europe.org/communities/intrinsically-disordered-proteins" target="_blank" rel="noopener noreferrer" aria-label="ELIXIR Intrinsically Disordered Proteins Community">
+              <img class="research-idp-logo" src="/brand/elixir-idp-community.svg" alt="" width="56" height="56" loading="lazy" />
+              <span>IDP Community</span>
+            </a>
+            <a href="https://elixir-europe.org/" target="_blank" rel="noopener noreferrer" aria-label="ELIXIR Europe">
+              <img class="research-elixir-logo" src="/brand/elixir-logo.png" alt="" width="74" height="56" loading="lazy" />
+              <span>ELIXIR</span>
+            </a>
+          </div>
+        </div>
+        <p>
+          I was part of the BioComputing UP lab, where I contributed to research and community resources for intrinsically disordered proteins. How can methods, data and standards developed across projects become useful and reusable across the research community? My European project work includes{" "}
+          <a href="https://cordis.europa.eu/project/id/778247">IDPfun (2018–2023) ↗</a>, where I contributed to project writing, the technical committee and collaborative research;{" "}
+          <a href="https://cordis.europa.eu/project/id/101182949">IDPfun2 (2024–2028) ↗</a> and{" "}
+          <a href="https://cordis.europa.eu/project/id/101160233">IDP2Biomed (2024–2027) ↗</a>, where I contributed to project development and research; and{" "}
+          <a href="https://cordis.europa.eu/project/id/101131096">ELIXIR-STEERS (2024–2027) ↗</a>, where I contributed to project writing and serve as a task leader.
+        </p>
+        <p>
+          I co-organize the Critical Assessment of protein Intrinsic Disorder (CAID) and co-organize the Critical Assessment of protein Function Annotation (CAFA). I co-led the ELIXIR Intrinsically Disordered Proteins Community from 2019 to 2023. I am a member of the ELIXIR Data Platform and led Work Packages 3 and 5 in its 2024–2026 service plan. I previously chaired and coordinated the Intrinsically Disordered Proteins working group of the HUPO Proteomics Standards Initiative (HUPO-PSI).
+        </p>
+        <div class="research-links research-links-compact">
+          <a class="research-link type-project" href="https://elixir-europe.org/communities"><ResourceIcon kind="website" />ELIXIR Communities</a>
+          <a class="research-link type-project" href="https://dev.elixir-europe.org/how-we-work/scientific-programme/technology/data"><ResourceIcon kind="website" />ELIXIR Data Platform</a>
+        </div>
+      </section>
+      <section class="content-section research-section funded-projects" id="funded-projects">
+        <p class="eyebrow">FUNDED RESEARCH</p>
+        <h2>Projects</h2>
+        <article class="project-entry airc-project" id="airc-project" aria-labelledby="airc-title">
+          <div class="airc-project-heading">
+            <div>
+              <p class="eyebrow">AIRC MY FIRST AIRC GRANT · MFAG 2023 · GRANT 29017</p>
+              <h3 id="airc-title">Targeting undruggable intrinsically disordered regions in childhood malignant neoplasms</h3>
+            </div>
+            <img class="airc-project-logo" src="/brand/airc.png" alt="AIRC Foundation logo" width="148" height="216" loading="lazy" />
+          </div>
+          <p>
+            The project began in January 2024. It follows the proposal’s plan to study cancer-associated proteins that combine structured domains with intrinsically disordered regions. We ask whether ligand binding at a structured domain can alter the interactions of a disordered region and suggest new ways to study hard-to-target cancer proteins. The proposal named PAX5 as an initial candidate while allowing other targets to be selected if needed.
+          </p>
+          <p>
+            In the second-year report, systematic prioritization of childhood malignancy-associated proteins led the team to focus on PHF6. PHF6 has two extended PHD zinc-finger domains connected by a long linker. The report describes computational and experimental work on these structured domains and the disordered linker, with PHF6 examined in the context of leukemia.
+          </p>
+          <h4>Work completed and underway</h4>
+          <ul>
+            <li><strong>Binding prediction:</strong> LIPnet, a deep-learning model for binding positions in disordered regions, placed second in the CAID Binding-IDR challenge among more than 40 methods. The detailed methods paper was in preparation at the time of the report.</li>
+            <li><strong>PHF6 target analysis:</strong> Pocket prediction, molecular dynamics, ligand screening and preliminary interaction-network analysis identified candidate ligands and possible communication between a structured domain and the disordered linker. The report notes that this allosteric hypothesis requires further study.</li>
+            <li><strong>Protein characterization:</strong> Both PHF6 domains were obtained in soluble bacterial lysates. ePHD1 was purified and assessed by circular dichroism; the results supported a folded zinc-finger domain, and mass spectrometry confirmed its identity.</li>
+          </ul>
+          <h4>Next steps in the project plan</h4>
+          <p>
+            The report describes plans to continue purification and biophysical characterization of PHF6 constructs, test selected ligands experimentally, and investigate PHF6 in the MV-4-11 leukemia cell model. A PHF6-knockout cell line is intended to support studies of protein interactions and transcriptional effects using mass spectrometry and RNA sequencing, alongside phenotypic analyses. These studies extend the proposal’s later work packages, which aim to validate allosteric effects on interaction networks and cancer-cell behavior.
+          </p>
+          <p>The project is funded by <a href="https://www.airc.it/fondazione/cosa-facciamo/cosa-finanziamo/my-first-airc-grant">AIRC ↗</a>.</p>
+          <div class="research-links research-links-compact" aria-label="Related cancer publications">
+            <a class="research-link type-publication" href={publicationFilter("Cancer")}><span class="resource-icon" aria-hidden="true">PUB</span>Cancer</a>
+            <a class="research-link type-publication" href={publicationFilter("Protein disorder")}><span class="resource-icon" aria-hidden="true">PUB</span>Protein disorder</a>
+            <a class="research-link type-project" href="https://www.airc.it/"><ResourceIcon kind="website" />AIRC</a>
+          </div>
+        </article>
+        <article class="project-entry prin-project" id="prin-project" aria-labelledby="prin-title">
+          <div class="prin-project-heading">
+            <div>
+              <p class="eyebrow">PRIN 2022 · PLANS</p>
+              <h3 id="prin-title">Proximity Ligation And Nanopore Sequencing for native RNA–protein interactions</h3>
             </div>
           </div>
-        )}
-        <h3>Research questions</h3>
-        <ul>
-          {p.questions.map((q) => (
-            <li>{q}</li>
-          ))}
-        </ul>
+          <p>
+            PLANS develops a protein-centered proximity biotinylation strategy to identify RNA–protein and protein–protein interactions in living human cells, including transient interactions and partners present at low abundance. The approach is designed to be adaptable to a protein of interest and can profile RNA and protein partners in parallel.
+          </p>
+          <p>
+            The project applied PLANS to RNA-binding proteins involved in EGFR non-clathrin endocytosis, at baseline and after EGF stimulation, and to human pseudouridine synthases. The report also describes APEXdb, a public resource that brings together interaction data generated through proximity biotinylation. These efforts connect molecular interaction mapping with questions relevant to cancer and other diseases.
+          </p>
+          <p>
+            The report highlights open-access publications, public experimental datasets, and dissemination through research conferences and institutional project pages. The University of Padua is one of the participating units; I contribute as its unit lead.
+          </p>
+          <p>The project is funded by the European Union — NextGenerationEU through the Italian PRIN 2022 programme.</p>
+          <div class="research-links research-links-compact">
+            <a class="research-link type-project" href="https://www.biomed.unipd.it/prin-2022-proximity-ligation-and-nanopore-sequencing-characterization-native-rna-protein"><ResourceIcon kind="website" />PRIN at Padua</a>
+            <a class="research-link type-project" href="https://www.irib.cnr.it/progetti/plans/"><ResourceIcon kind="website" />PLANS at CNR</a>
+          </div>
+          <FundingSignature />
+        </article>
       </section>
-    ))}
+    </div>
   </div>
 </BaseLayout>

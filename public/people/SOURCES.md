@@ -6,3 +6,5 @@ Portraits retrieved from the [BioComputingUP People page](https://biocomputingup
 - Lan Tung Bach Pham: https://biocomputingup.it/wp-content/uploads/Gallery/person/pham_photo-468x512.jpg
 - Jacopo Miotto: https://biocomputingup.it/wp-content/uploads/Gallery/person/miotto_photo-463x512.jpg
 - Alessio Ferrini: https://biocomputingup.it/wp-content/uploads/image-3-396x512.jpg
+- Simona Turi: portrait extracted from the CV supplied by the lab owner (2026).
+- Alison Mae Worth: portrait supplied by the lab owner (2026).

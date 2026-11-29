@@ -1,63 +1,155 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
+import ResourceIcon from "../components/ResourceIcon.astro";
 import {
-  featuredRepositories,
-  additionalRepositories,
+  databaseResources,
+  benchmarkResources,
+  ledSoftware,
+  contributedSoftware,
+  softwareDescriptions,
+  publicationLinkedSoftware,
 } from "../data/resources";
+
+const iconFor = (type: string) => ({
+  github: "GH",
+  website: "WEB",
+  publication: "PUB",
+}[type] ?? "WEB");
+const idFor = (label: string) => label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const softwareGroups = [
+  { id: "led-or-co-led", label: "Led, co-led or provided scientific leadership", resources: ledSoftware },
+  { id: "code-and-data-contributions", label: "Contributed software and resources", resources: contributedSoftware },
+];
 ---
 
 <BaseLayout title="Resources">
-  <div class="wrap">
-    <PageIntro
-      label="Resources"
-      title="Software, databases and benchmarks"
-      lead="Open tools for protein disorder, interactions and prediction assessment, including repositories maintained now or previously by Damiano Piovesan within BioComputingUP."
-    />
-    <section class="content-section" aria-labelledby="featured-tools">
-      <p class="eyebrow">FEATURED SOFTWARE</p>
-      <h2 id="featured-tools">Core tools and benchmarks</h2>
-      {featuredRepositories.map((r) => (
-        <article
-          class="content-section featured-resource"
-          id={r.name.toLowerCase()}
-        >
-          <h3>{r.name}</h3>
-          <p>{r.description}</p>
-          <div class="resource-links">
-            <a href={`https://github.com/BioComputingUP/${r.name}`}>
-              Explore {r.name} on GitHub ↗
-            </a>
-            {r.name === "CAID" && (
-              <a href="https://caid.idpcentral.org/">CAID challenge ↗</a>
-            )}
-            {r.name === "CAFA-evaluator" && (
-              <a href="/research/#cafa">CAFA and Kaggle challenges ↗</a>
-            )}
-          </div>
-        </article>
-      ))}
-    </section>
-    <section class="content-section" id="mobidb">
-      <p class="eyebrow">PROTEIN DISORDER AT SCALE</p>
-      <h2>MobiDB</h2>
-      <p>
-        A community database bringing together protein disorder annotations,
-        predictions and information about dynamic protein states.
-      </p>
-      <a href="https://mobidb.org/">Visit MobiDB ↗</a>
-    </section>
-    <section class="content-section" aria-labelledby="more-tools">
-      <h2 id="more-tools">More software and reference datasets</h2>
-      {additionalRepositories.map((r) => (
-        <article class="content-section" id={r.name.toLowerCase()}>
-          <h3>{r.name}</h3>
-          <p>{r.description}</p>
-          <a href={`https://github.com/BioComputingUP/${r.name}`}>
-            Explore {r.name} on GitHub ↗
-          </a>
-        </article>
-      ))}
-    </section>
+  <div class="wrap resources-layout">
+    <PageIntro label="Resources" />
+    <nav class="resources-sidebar" aria-label="Resource sections">
+      <a href="#databases">Databases and community resources</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#software">Software and tools</a>
+      <a class="resources-sidebar-subitem" href="#led-or-co-led">Led or scientific lead</a>
+      <a class="resources-sidebar-subitem" href="#code-and-data-contributions">Contributed software</a>
+      <a href="#publication-linked">Publication-linked software</a>
+      <a href="#previous-resources">Previous resources</a>
+    </nav>
+
+    <main class="resources-content">
+      <p class="resources-legend"><ResourceIcon kind="github" /> GitHub repository <ResourceIcon kind="website" /> Website or portal <ResourceIcon kind="publication" /> Related publication</p>
+
+      <section class="resource-section" id="databases" aria-labelledby="databases-title">
+        <h2 id="databases-title">Databases and community resources</h2>
+        <table class="resource-table">
+          <colgroup><col class="resource-name-column" /><col class="resource-description-column" /><col class="resource-links-column" /></colgroup>
+          <thead><tr><th scope="col">Database</th><th scope="col">Description</th><th scope="col">Links</th></tr></thead>
+          <tbody>
+            {databaseResources.filter((resource) => !resource.previous).map((resource) => (
+              <tr id={resource.id}>
+                <th scope="row">{resource.name}</th>
+                <td data-label="Description">{resource.description}</td>
+                <td data-label="Links"><div class="resource-links">
+                  {resource.links.map((link) => (
+                    <a class={`research-link type-${link.type === "github" ? "tool" : link.type}`} href={link.href} target="_blank" rel="noopener noreferrer">
+                      <ResourceIcon kind={link.type} label={iconFor(link.type)} />{link.label}
+                    </a>
+                  ))}
+                </div></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="resource-section" id="benchmarks" aria-labelledby="benchmarks-title">
+        <h2 id="benchmarks-title">Benchmarks</h2>
+        <table class="resource-table">
+          <colgroup><col class="resource-name-column" /><col class="resource-description-column" /><col class="resource-links-column" /></colgroup>
+          <thead><tr><th scope="col">Benchmark</th><th scope="col">Description</th><th scope="col">Links</th></tr></thead>
+          <tbody>
+            {benchmarkResources.map((resource) => (
+              <tr id={resource.id}>
+                <th scope="row">{resource.name}</th>
+                <td data-label="Description">{resource.description}</td>
+                <td data-label="Links"><div class="resource-links">
+                  {resource.links.map((link) => (
+                    <a class={`research-link type-${link.type === "github" ? "tool" : link.type}`} href={link.href} target="_blank" rel="noopener noreferrer">
+                      <ResourceIcon kind={link.type} label={iconFor(link.type)} />{link.label}
+                    </a>
+                  ))}
+                </div></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="resource-section" id="software" aria-labelledby="software-title">
+        <h2 id="software-title">Software and tools</h2>
+        <p class="resource-section-intro">Entries are grouped by role. Publication-linked collaborations are listed separately where the repository history does not indicate a lead development role.</p>
+        {softwareGroups.map((group) => (
+          <section class="resource-role-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+            <h3 id={`${group.id}-title`}>{group.label}</h3>
+            {group.resources.map((resource) => {
+              const details = softwareDescriptions[resource.label];
+              return (
+                <article class="resource-entry resource-entry-compact" id={`resource-${idFor(resource.label)}`}>
+                  <h4>{resource.label}</h4>
+                  <p>{details?.description ?? "A repository contribution to the BioComputing UP research software ecosystem."}</p>
+                  <div class="resource-links">
+                    <a class={`research-link type-${resource.type === "website" ? "website" : "tool"}`} href={resource.href} target="_blank" rel="noopener noreferrer" aria-label={resource.type === "website" ? `${resource.label} web server` : `${resource.label} GitHub repository`}><ResourceIcon kind={resource.type} />{resource.type === "website" ? "Web server" : "Code"}</a>
+                    {details?.paper && <a class="research-link type-publication" href={details.paper.href} target="_blank" rel="noopener noreferrer"><ResourceIcon kind="publication" />Paper</a>}
+                    {details?.links?.map((link) => <a class={`research-link type-${link.type === "github" ? "tool" : link.type}`} href={link.href} target="_blank" rel="noopener noreferrer"><ResourceIcon kind={link.type} label={iconFor(link.type)} />{link.label}</a>)}
+                    {resource.label === "ProSeqViewer" && <a class="research-link type-tool" href="https://github.com/BioComputingUP/ProSeqViewer-documentation" target="_blank" rel="noopener noreferrer"><ResourceIcon kind="github" />Docs</a>}
+                  </div>
+                </article>
+              );
+            })}
+          </section>
+        ))}
+      </section>
+
+      <section class="resource-section" id="publication-linked" aria-labelledby="publication-linked-title">
+        <h2 id="publication-linked-title">Publication-linked software</h2>
+        {publicationLinkedSoftware.map((resource) => (
+          <article class="resource-entry">
+            <p class="eyebrow">{resource.role}</p>
+            <h3>{resource.name}</h3>
+            <p>{resource.description}</p>
+            <div class="resource-links">
+              {resource.links.map((link) => (
+                <a class={`research-link type-${link.type === "github" ? "tool" : link.type}`} href={link.href} target="_blank" rel="noopener noreferrer">
+                  <ResourceIcon kind={link.type} label={iconFor(link.type)} />{link.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section class="resource-section" id="previous-resources" aria-labelledby="previous-resources-title">
+        <h2 id="previous-resources-title">Previous resources and collaborations</h2>
+        <table class="resource-table">
+          <colgroup><col class="resource-name-column" /><col class="resource-description-column" /><col class="resource-links-column" /></colgroup>
+          <thead><tr><th scope="col">Resource</th><th scope="col">Description and role</th><th scope="col">Links</th></tr></thead>
+          <tbody>
+            {databaseResources.filter((resource) => resource.previous).map((resource) => (
+              <tr id={resource.id}>
+                <th scope="row">{resource.name}</th>
+                <td data-label="Description and role">{resource.description}{resource.roleNote && <p class="resource-role-note">{resource.roleNote}</p>}</td>
+                <td data-label="Links"><div class="resource-links">
+                  {resource.links.map((link) => (
+                    <a class={`research-link type-${link.type === "github" ? "tool" : link.type}`} href={link.href} target="_blank" rel="noopener noreferrer">
+                      <ResourceIcon kind={link.type} label={iconFor(link.type)} />{link.label}
+                    </a>
+                  ))}
+                </div></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </main>
   </div>
 </BaseLayout>

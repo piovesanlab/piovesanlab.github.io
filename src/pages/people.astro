@@ -6,7 +6,7 @@ const roleOrder: Record<string, number> = {
   "Associate Professor of Biochemistry": 0,
   Postdoc: 1,
   "PhD student": 2,
-  Postgraduate: 3,
+  "Research Fellow": 3,
   "MSc student": 4,
 };
 const people = (await getCollection("people")).sort(
@@ -15,38 +15,118 @@ const people = (await getCollection("people")).sort(
     a.data.order - b.data.order ||
     a.data.name.localeCompare(b.data.name),
 );
+const roleLabels: Record<string, string> = {
+  "Associate Professor of Biochemistry": "Principal Investigator",
+  Postdoc: "Postdocs",
+  "PhD student": "PhD students",
+  "Research Fellow": "Research fellows",
+  "MSc student": "MSc students",
+};
+const roleGroups = Object.keys(roleLabels)
+  .sort((a, b) => roleOrder[a] - roleOrder[b])
+  .map((role) => ({ role, label: roleLabels[role], people: people.filter((person) => person.data.role === role) }))
+  .filter((group) => group.people.length > 0);
+const formerStudents = [
+  { name: "Adel Bouhraoua", course: "Computer Science", affiliation: "Algeria", coSupervised: true },
+  { name: "Alberto Cocco", course: "Data Science", affiliation: "University of Padua" },
+  { name: "Alberto Crivellari", course: "Engineering", affiliation: "University of Padua", coSupervised: true },
+  { name: "Alina Skrylnik", course: "Data Science", affiliation: "University of Padua" },
+  { name: "Andrea Attura", course: "Molecular Biology", affiliation: "University of Padua" },
+  { name: "Andrea Valentina Pertile", course: "Data Science", affiliation: "University of Padua" },
+  { name: "Angela Kralevska", course: "Data Science", affiliation: "University of Padua" },
+  { name: "Arpad Goretity", course: "Data Science", affiliation: "Erasmus exchange" },
+  { name: "Damiano Clementel", course: "Data Science", affiliation: "University of Padua" },
+  { name: "Davide Zago", course: "Computer Science", affiliation: "University of Padua" },
+  { name: "Elena Stefanovska", course: "Data Science", affiliation: "Erasmus exchange" },
+  { name: "Fatemeh Kordevani", course: "Pharmaceutical Biotechnologies", affiliation: "University of Padua" },
+  { name: "Giada Baro", course: "Data Science", affiliation: "Padua / Bologna" },
+  { name: "Hazeezat Adebimpe Adebayo", course: "Course unavailable", affiliation: "University of Padua" },
+  { name: "Layla Hirsh Martinez", course: "PhD · Biomedical Sciences", affiliation: "University of Padua", coSupervised: true },
+  { name: "Lisanna Paladin", course: "PhD · Biomedical Sciences", affiliation: "University of Padua", coSupervised: true },
+  { name: "Luiggi Gianpiere Tenorio Ki", course: "Engineering", affiliation: "University of Padua", coSupervised: true },
+  { name: "Mahta Mehdibadi", course: "Computer Science", affiliation: "University of Padua" },
+  { name: "Marco Uderzo", course: "Data Science", affiliation: "Erasmus exchange · Lyon" },
+  { name: "Marco Venanzi", course: "Course unavailable", affiliation: "University of Padua" },
+  { name: "Martina Bevilacqua", course: "PhD · Biomedical Sciences", affiliation: "University of Padua" },
+  { name: "Munesu Maminimini", course: "Data Science", affiliation: "University of Padua" },
+  { name: "Noemi Cicala", course: "Course unavailable", affiliation: "University of Padua" },
+  { name: "Omid Airom", course: "Data Science", affiliation: "Erasmus exchange" },
+  { name: "Onur Bacaksiz", course: "Data Science", affiliation: "University of Padua · BDMA" },
+  { name: "Paolo Bonato", course: "Computer Science", affiliation: "University of Padua" },
+  { name: "Riccardo Carangelo", course: "Data Science", affiliation: "University of Padua" },
+  { name: "Syed Fahad Hassan", course: "Data Science", affiliation: "Erasmus exchange" },
+  { name: "Tanner Aaron Graves", course: "Data Science", affiliation: "University of Padua" },
+];
 ---
 
 <BaseLayout title="People">
   <div class="wrap">
-    <PageIntro
-      label="People"
-      title="People"
-      lead="We are a computational biology research group at the Department of Biomedical Sciences, University of Padua."
-    />
-    {await Promise.all(
-      people.map(async (person) => {
+    <PageIntro label="People" />
+    {await Promise.all(roleGroups.map(async (group) => (
+    <section class="people-role-group" aria-labelledby={`role-${group.role.toLowerCase().replaceAll(/[^a-z]+/g, "-")}`}>
+      <h2 class="people-role-heading" id={`role-${group.role.toLowerCase().replaceAll(/[^a-z]+/g, "-")}`}>{group.label}</h2>
+      <div class="people-grid">
+      {await Promise.all(
+      group.people.map(async (person) => {
         const { Content } = await render(person);
         return (
-          <section class="content-section">
-            {person.data.photo && (
-              <img
-                class="person-photo"
-                src={person.data.photo}
-                alt={person.data.name}
-                width="160"
-                height="160"
-                loading="lazy"
-              />
-            )}
-            <h2>{person.data.name}</h2>
-            <p class="person-role">{person.data.role}</p>
-            <Content />
-            {person.data.orcid && <a href={person.data.orcid}>ORCID ↗</a>}
-          </section>
+          <article class="person-card">
+            <div class="person-card-layout">
+              {person.data.photo && (
+                <figure class="person-figure">
+                  <img
+                    class="person-photo"
+                    src={person.data.photo}
+                    alt={`Portrait of ${person.data.name}`}
+                    width="160"
+                    height="160"
+                    loading="lazy"
+                  />
+                </figure>
+              )}
+              <div class="person-card-details">
+                <h2>{person.data.name}</h2>
+                <p class="person-role">{person.data.role}</p>
+                {person.data.funding && <p class="person-funding">{person.data.funding}</p>}
+                {person.data.name !== "Damiano Piovesan" && <Content />}
+                <div class={`person-card-links${person.data.name === "Damiano Piovesan" ? " person-card-links-pi" : ""}`}>
+                  {person.data.linkedin && <a class="profile-link" href={person.data.linkedin} target="_blank" rel="me noopener noreferrer"><img src="/brand/linkedin.svg" alt="" aria-hidden="true" width="16" height="16" />LinkedIn</a>}
+                  {person.data.orcid && <a class="profile-link" href={person.data.orcid} target="_blank" rel="noopener noreferrer"><img src="/brand/orcid.svg" alt="" aria-hidden="true" width="16" height="16" />ORCID</a>}
+                  {person.data.name === "Damiano Piovesan" && (
+                    <>
+                      <a class="profile-link" href="https://www.webofscience.com/wos/author/record/K-7647-2019" target="_blank" rel="noopener noreferrer"><img src="/brand/webofscience-mark.svg" alt="" aria-hidden="true" width="16" height="16" />Web of Science</a>
+                      <a class="profile-link" href="https://www.scopus.com/authid/detail.uri?authorId=54790039200" target="_blank" rel="noopener noreferrer"><img src="/brand/scopus.svg" alt="" aria-hidden="true" width="16" height="16" />Scopus</a>
+                      <a class="profile-link" href="https://scholar.google.com/citations?hl=en&amp;pli=1&amp;authuser=1&amp;user=CLIYoBcAAAAJ" target="_blank" rel="noopener noreferrer"><img src="/brand/googlescholar.svg" alt="" aria-hidden="true" width="16" height="16" />Google Scholar</a>
+                      <a href="/cv/Damiano_Piovesan_CV_2026_08.pdf" download>Download CV (PDF) ↓</a>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
         );
       }),
-    )}
+      )}
+      </div>
+    </section>
+    )))}
+    <section class="people-former-group" aria-labelledby="former-students-heading">
+      <h2 class="people-role-heading" id="former-students-heading">Former students</h2>
+      <ul class="people-former-list">
+        {formerStudents.map((student) => (
+          <li>
+            <strong>{student.name}</strong>
+            <span>{student.course} · {student.affiliation}{student.coSupervised ? " · co-supervised" : ""}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="people-former-group" aria-labelledby="former-postdoc-heading">
+      <h2 class="people-role-heading" id="former-postdoc-heading">Former postdoc</h2>
+      <ul class="people-former-list people-former-list-single">
+        <li>Francesco Gregoris <span>now at Tosatto’s lab</span></li>
+      </ul>
+    </section>
     <section class="content-section">
       <h2>Join the lab</h2>
       <p>

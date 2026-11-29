@@ -1,72 +1,177 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
-import PublicationFeature from "../components/PublicationFeature.astro";
-import publications from "../data/selected-publications.json";
 import archive from "../data/orcid-publications.json";
-const years = [...new Set(archive.publications.map((p) => p.year))];
+
+const getTags = (publication) => {
+  const text = `${publication.title} ${publication.journal ?? ""}`.toLowerCase();
+  const tags = [];
+  if (isPreprintRecord(publication)) tags.push("Preprint");
+  if (text.includes("mobidb")) tags.push("MobiDB");
+  if (text.includes("disprot")) tags.push("DisProt");
+  if (text.includes("caid") || text.includes("critical assessment of protein intrinsic disorder")) tags.push("CAID");
+  if (text.includes("cafa") || text.includes("function prediction") || text.includes("function annotation")) tags.push("CAFA & function prediction");
+  if (/cancer|leukemia|neoplasm|oncolog/.test(text)) tags.push("Cancer");
+  if (/disorder|disordered|\bidp\b|\bidr\b|fuzzy/.test(text)) tags.push("Protein disorder");
+  if (/ensemble|structure|structural|folding|alphafold/.test(text)) tags.push("Structure & ensembles");
+  if (/binding|interaction|interactome|fuzzy/.test(text)) tags.push("Interactions");
+  return tags.length ? tags : ["Other"];
+};
+
+const normalizeTitle = (title) =>
+  title.replace(/<[^>]*>/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const isPreprintRecord = (publication) =>
+  publication.type === "preprint" || /^(?:arxiv|biorxiv)$/i.test(publication.journal ?? "");
+const journalTitles = new Set(
+  archive.publications
+    .filter((publication) => !isPreprintRecord(publication) && publication.type === "journal-article")
+    .map((publication) => normalizeTitle(publication.title)),
+);
+// This preprint was published under a shortened title in Protein Science.
+const publishedUnderDifferentTitle = new Set(["10.1101/2022.03.03.482768"]);
+const publicationRecords = archive.publications.filter((publication) => {
+  if (publication.type === "data-set") return false;
+  if (!isPreprintRecord(publication)) return true;
+  return !journalTitles.has(normalizeTitle(publication.title)) &&
+    !publishedUnderDifferentTitle.has(publication.doi);
+});
+
+const publications = [...publicationRecords]
+  .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title))
+  .map((publication) => {
+    let journal = publication.journal;
+    if (!journal && ["10.1093/nar/gkaf1175", "10.1093/nar/gkad928"].includes(publication.doi)) {
+      journal = "Nucleic Acids Research";
+    } else if (!journal && normalizeTitle(publication.title) === normalizeTitle("Mapping and annotating obesity-related genes in pig and human genomes")) {
+      journal = "Protein and Peptide Letters";
+    } else if (!journal && publication.type === "conference-paper") {
+      journal = "BIOINFORMATICS 2013: Proceedings of the International Conference on Bioinformatics Models, Methods and Algorithms";
+    } else if (!journal && publication.doi === "10.1007/978-3-642-35686-5_11") {
+      journal = "Computational Intelligence Methods for Bioinformatics and Biostatistics (Lecture Notes in Computer Science, vol. 7548)";
+    }
+    return { ...publication, journal, tags: getTags({ ...publication, journal }) };
+  });
+const tags = [...new Set(publications.flatMap((publication) => publication.tags))].sort();
 ---
 
 <BaseLayout title="Publications">
   <div class="wrap">
-    <PageIntro
-      label="Publications"
-      title="Publications"
-      lead="Selected research connecting protein disorder, biological evidence and dynamic function."
-    />
-    <section class="publication-list" aria-label="Selected publications">
-      {publications.map((publication) => (
-        <PublicationFeature publication={publication} />
-      ))}
-    </section>
-    <section
-      class="content-section publication-archive"
-      aria-labelledby="all-publications"
-    >
-      <h2 id="all-publications">All publications</h2>
-      <p>
-        {archive.publications.length} public works from
-        <a href={`https://orcid.org/${archive.orcid}`}>
-          Damiano Piovesan’s ORCID
-        </a>
-        , including preprints. Coverage reflects the public ORCID record.
-      </p>
-      <p class="small">
-        List updated{" "}
-        <time datetime={archive.updatedAt}>
-          {new Date(archive.updatedAt).toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: "UTC",
-          })}
-        </time>
-        .
-      </p>
-      {years.map((year) => (
-        <section
-          class="publication-year"
-          aria-labelledby={`year-${year ?? "undated"}`}
-        >
-          <h3 id={`year-${year ?? "undated"}`}>{year ?? "Undated"}</h3>
-          <ul>
-            {archive.publications
-              .filter((p) => p.year === year)
-              .map((p) => (
-                <li>
-                  <h4>
-                    <a href={p.url}>{p.title}</a>
-                  </h4>
-                  <p class="small">
-                    {[p.journal, p.type.replaceAll("-", " ")]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                </li>
-              ))}
-          </ul>
-        </section>
-      ))}
+    <PageIntro label="Publications" />
+    <section class="publication-browser" aria-label="Publication list">
+      <div class="publication-browser-meta">
+        <p>
+          {publications.length} public works from{" "}
+          <a href={`https://orcid.org/${archive.orcid}`}>Damiano Piovesan’s ORCID</a>,
+          including preprints. Coverage reflects the public ORCID record.
+        </p>
+        <p class="small">
+          List updated <time datetime={archive.updatedAt}>
+            {new Date(archive.updatedAt).toLocaleDateString("en-GB", {
+              day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+            })}
+          </time>.
+        </p>
+      </div>
+
+      <fieldset class="publication-filters">
+        <legend>Filter by tags</legend>
+        <div class="publication-tag-options">
+          <button type="button" class="filter-tag is-active" data-filter-tag="all" aria-pressed="true">All tags</button>
+          {tags.map((tag) => (
+            <button type="button" class="filter-tag" data-filter-tag={tag} aria-pressed="false">{tag}</button>
+          ))}
+        </div>
+        <p class="small">Select one or more tags to show matching publications.</p>
+      </fieldset>
+
+      <div class="publication-controls">
+        <p id="publication-count" aria-live="polite">Showing {publications.length} publications</p>
+        <label for="publication-sort">Sort by
+          <select id="publication-sort">
+            <option value="year-desc">Year, newest first</option>
+            <option value="year-asc">Year, oldest first</option>
+            <option value="title-asc">Title, A to Z</option>
+            <option value="title-desc">Title, Z to A</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="publication-table-wrap">
+        <table class="publication-table publication-full-table">
+          <thead>
+            <tr><th scope="col">Publication</th><th scope="col">Journal / venue</th><th scope="col">Year</th><th scope="col">Type</th><th scope="col">Tags</th></tr>
+          </thead>
+          <tbody id="publication-rows">
+            {publications.map((publication) => (
+              <tr data-title={publication.title.toLowerCase()} data-year={publication.year ?? "0"} data-tags={publication.tags.join("|")}>
+                <td><a href={publication.url}>{publication.title}</a></td>
+                <td>{publication.journal ?? ""}</td>
+                <td>{publication.year ?? ""}</td>
+                <td>{publication.type.replaceAll("-", " ")}</td>
+                <td><div class="publication-row-tags">{publication.tags.map((tag) => <span class="publication-tag">{tag}</span>)}</div></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   </div>
+  <script>
+    const filterButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-filter-tag]")];
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>("#publication-rows tr")];
+    const count = document.querySelector<HTMLElement>("#publication-count");
+    const sort = document.querySelector<HTMLSelectElement>("#publication-sort");
+    const selected = new Set<string>();
+
+    function updateRows() {
+      let visible = 0;
+      for (const row of rows) {
+        const rowTags = (row.dataset.tags ?? "").split("|");
+        const matches = selected.size === 0 || [...selected].some((tag) => rowTags.includes(tag));
+        row.hidden = !matches;
+        if (matches) visible++;
+      }
+      if (count) count.textContent = `Showing ${visible} of ${rows.length} publications`;
+    }
+
+    for (const button of filterButtons) {
+      button.addEventListener("click", () => {
+        const tag = button.dataset.filterTag;
+        if (!tag) return;
+        if (tag === "all") selected.clear();
+        else if (selected.has(tag)) selected.delete(tag);
+        else selected.add(tag);
+        for (const filter of filterButtons) {
+          const active = filter.dataset.filterTag === "all" ? selected.size === 0 : selected.has(filter.dataset.filterTag ?? "");
+          filter.classList.toggle("is-active", active);
+          filter.setAttribute("aria-pressed", String(active));
+        }
+        updateRows();
+      });
+    }
+
+    for (const tag of new URLSearchParams(window.location.search).getAll("tag")) {
+      if (filterButtons.some((button) => button.dataset.filterTag === tag)) selected.add(tag);
+    }
+    for (const button of filterButtons) {
+      const active = button.dataset.filterTag === "all" ? selected.size === 0 : selected.has(button.dataset.filterTag ?? "");
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+    updateRows();
+
+    sort?.addEventListener("change", () => {
+      const mode = sort.value;
+      const sorted = [...rows].sort((a, b) => {
+        if (mode.startsWith("title")) {
+          const order = (a.dataset.title ?? "").localeCompare(b.dataset.title ?? "");
+          return mode === "title-asc" ? order : -order;
+        }
+        const order = Number(a.dataset.year ?? 0) - Number(b.dataset.year ?? 0);
+        return mode === "year-asc" ? order : -order;
+      });
+      const tbody = document.querySelector("#publication-rows");
+      sorted.forEach((row) => tbody?.append(row));
+    });
+  </script>
 </BaseLayout>

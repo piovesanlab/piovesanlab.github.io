@@ -1,14 +1,14 @@
 ---
 interface Props {
   label: string;
-  title: string;
-  lead: string;
+  title?: string;
+  lead?: string;
 }
 const { label, title, lead } = Astro.props;
 ---
 
 <div class="page-intro">
   <p class="eyebrow">PIOVESAN LAB / {label.toUpperCase()}</p>
-  <h1>{title}</h1>
-  <p class="lead">{lead}</p>
+  {title && <h1>{title}</h1>}
+  {lead && <p class="lead">{lead}</p>}
 </div>

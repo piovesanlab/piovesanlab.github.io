@@ -15,7 +15,7 @@ npm run dev
 
 ## Content
 
-- Add people as Markdown in `src/content/people/`. Required frontmatter: `name`, `role`. Optional: `photo` (public path), `orcid` (full URL), `order` (number).
+- Add people as Markdown in `src/content/people/`. Required frontmatter: `name`, `role`. Optional: `funding`, `photo` (public path), `linkedin` and `orcid` (full URLs), and `order` (number).
 - Edit the three research directions in `src/data/research.ts`.
 - Curate publications in `src/data/selected-publications.json`.
 - Edit page text in `src/pages/` and shared styles in `src/styles/global.css`.
@@ -31,10 +31,6 @@ The same run deploys the built site because commits made with `GITHUB_TOKEN` do 
 
 If hosting on Cloudflare Pages instead, keep the sync/build job and replace the GitHub Pages upload/deploy steps with the Cloudflare deployment integration.
 
-## Editorial follow-up
-
-The site uses the supplied scientific brief. The PI and supplied publication are listed, alongside four members whose roles and portraits were sourced from BioComputingUP (see `public/people/SOURCES.md`). Confirm the current title and group details before publishing. Add confirmed members, selected papers, ORCID, GitHub and direct contact details when available. The University profile is used for contact in the meantime. Funding and teaching details were not supplied.
-
 Typography uses Google Fonts with local system fallbacks.
 
 ## Automatic publications
@@ -43,6 +39,6 @@ The publications page keeps the curated feature and displays public works from [
 
 Run `npm run sync:publications` to refresh `src/data/orcid-publications.json` manually. Ordinary builds use that saved snapshot and do not require ORCID to be online. The daily workflow fetches the public API, chooses the preferred summary from each work group, deduplicates by DOI, and commits only when publication data changes. The displayed update date records the last data change. Empty or malformed responses fail without overwriting the saved list. `npm test` checks normalization, duplicate handling, and failure recovery.
 
-## Brand assets
+## Static assets
 
-The four supplied logo PNGs are preserved unchanged in `public/brand/`. All pages use the same alternate logo, `piovesan-lab-alternate.png`, in both the header and footer. The site palette pairs charcoal text with deep teal accents, turquoise diagram strokes and pale teal backgrounds.
+Site images and documents are served from `public/`, including team portraits, institutional and project logos, the PI’s CV, and the Highly Cited Researchers ribbon. Keep any file referenced by a page or content entry in this directory and commit it so it is available after a fresh clone and deployment. The original lab logo variants are preserved in `public/brand/`; the shared header and footer use `piovesan-lab-alternate.png`.

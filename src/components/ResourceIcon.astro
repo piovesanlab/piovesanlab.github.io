@@ -1,0 +1,24 @@
+---
+interface Props {
+  kind: string;
+  label?: string;
+}
+
+const { kind, label = "" } = Astro.props;
+const iconText: Record<string, string> = {
+  database: "DB",
+  website: "WEB",
+  publication: "PUB",
+  project: "P",
+};
+---
+
+{kind === "github" ? (
+  <img class="resource-icon-github" src="/brand/github-mark.png" alt="" aria-hidden="true" width="16" height="16" />
+) : kind === "website" ? (
+  <svg class="resource-icon-svg resource-icon-website" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M2.9 10h14.2M10 2.75c2 2 3 4.42 3 7.25s-1 5.25-3 7.25c-2-2-3-4.42-3-7.25s1-5.25 3-7.25Z"/></svg>
+) : kind === "publication" ? (
+  <svg class="resource-icon-svg resource-icon-publication" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 2.75h7l3 3v11.5H5z"/><path d="M12 2.75v3h3M7.5 9h5M7.5 12h5M7.5 15h3"/></svg>
+) : (
+  <span class="resource-icon" aria-hidden="true" title={label}>{iconText[kind] ?? label}</span>
+)}

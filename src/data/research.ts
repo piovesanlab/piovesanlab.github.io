@@ -29,7 +29,7 @@ export const pillars = [
     title: "Sequence variation and disease",
     question: "How do changes in sequence alter protein behaviour?",
     description:
-      "We use machine learning and large-scale protein data to investigate the relationship between sequence, dynamic protein states and biological function, with particular interest in disease-associated perturbations and cancer.",
+      "Cancer is a major focus of my research. I investigate how sequence variation and intrinsically disordered regions alter protein states, interactions and function in cancer, with particular interest in childhood malignancies and leukemia. I use machine learning and large-scale protein data to study these disease-associated changes.",
     tags: "Machine learning · Sequence variation · Disease",
     questions: [
       "When does a sequence variant perturb dynamic protein states enough to change function?",

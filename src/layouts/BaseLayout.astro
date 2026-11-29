@@ -17,8 +17,9 @@ const links = ["Research", "People", "Resources", "Publications", "Join"];
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6fafa" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f4f8f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#13262d" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
     <title>{title ? `${title} — Piovesan Lab` : 'Piovesan Lab — Computational Biology of Dynamic Proteins'}</title>
   </head>
   <body>
@@ -69,7 +70,8 @@ const links = ["Research", "People", "Resources", "Publications", "Join"];
       </div>
       <address>
         <p>
-          Department of Biomedical Sciences, University of Padua · Padua, Italy
+          Department of Biomedical Sciences,{" "}
+          <a href="https://www.unipd.it/en/">University of Padua</a> · Padua, Italy
         </p>
         <p>
           For collaborations, student projects and research opportunities,

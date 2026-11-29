@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#f6fafa"/><text x="14" y="46" font-family="Georgia,serif" font-size="49" fill="#006b73">p</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#f4f8f8" stroke="#bfd4d7" stroke-width="2" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+    <path d="M11 32c7 0 8-13 15-13s7 26 15 26 8-13 14-13" stroke="#064d59" />
+    <path d="M11 32c7 0 8-8 15-8s7 16 15 16 8-8 14-8" stroke="#008e92" />
+    <path d="M11 32c7 0 8 8 15 8s7-16 15-16 8 8 14 8" stroke="#18aead" />
+    <path d="M53 32l5-10M53 32h6M53 32l5 10" stroke="#064d59" />
+  </g>
+  <g fill="#f4f8f8" stroke="#064d59" stroke-width="2.6">
+    <circle cx="10" cy="32" r="3.2" />
+    <circle cx="58" cy="22" r="3.2" />
+    <circle cx="59" cy="32" r="3.2" />
+    <circle cx="58" cy="42" r="3.2" />
+  </g>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #13262d; stroke: #49646b; }
+      g:nth-of-type(1) path:nth-child(1), g:nth-of-type(1) path:nth-child(4) { stroke: #83ece0; }
+      g:nth-of-type(1) path:nth-child(2) { stroke: #37c8c6; }
+      g:nth-of-type(1) path:nth-child(3) { stroke: #68f0e2; }
+      g:nth-of-type(2) { fill: #13262d; stroke: #83ece0; }
+    }
+  </style>
+</svg>

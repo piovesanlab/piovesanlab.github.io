@@ -6,7 +6,9 @@ const people = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),
+    funding: z.string().optional(),
     photo: z.string().optional(),
+    linkedin: z.url().optional(),
     orcid: z.url().optional(),
     order: z.number().default(10),
   }),
