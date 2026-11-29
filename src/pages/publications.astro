@@ -52,26 +52,53 @@ const publications = [...publicationRecords]
     return { ...publication, journal, tags: getTags({ ...publication, journal }) };
   });
 const tags = [...new Set(publications.flatMap((publication) => publication.tags))].sort();
+const researcherProfiles = [
+  {
+    label: "ORCID",
+    href: `https://orcid.org/${archive.orcid}`,
+    icon: "/brand/orcid.svg",
+  },
+  {
+    label: "Web of Science",
+    href: "https://www.webofscience.com/wos/author/record/K-7647-2019",
+    icon: "/brand/webofscience-mark.svg",
+  },
+  {
+    label: "Scopus",
+    href: "https://www.scopus.com/authid/detail.uri?authorId=54790039200",
+    icon: "/brand/scopus.svg",
+  },
+  {
+    label: "Google Scholar",
+    href: "https://scholar.google.com/citations?hl=en&pli=1&authuser=1&user=CLIYoBcAAAAJ",
+    icon: "/brand/googlescholar.svg",
+  },
+];
 ---
 
 <BaseLayout title="Publications">
   <div class="wrap">
     <PageIntro label="Publications" />
     <section class="publication-browser" aria-label="Publication list">
-      <div class="publication-browser-meta">
-        <p>
-          {publications.length} public works from{" "}
-          <a href={`https://orcid.org/${archive.orcid}`}>Damiano Piovesan’s ORCID</a>,
-          including preprints. Coverage reflects the public ORCID record.
-        </p>
-        <p class="small">
-          List updated <time datetime={archive.updatedAt}>
-            {new Date(archive.updatedAt).toLocaleDateString("en-GB", {
-              day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
-            })}
-          </time>.
-        </p>
-      </div>
+      <p class="publication-meta-line">
+        {publications.length} public works, including preprints; coverage reflects the public ORCID record. List updated{" "}
+        <time datetime={archive.updatedAt}>
+          {new Date(archive.updatedAt).toLocaleDateString("en-GB", {
+            month: "long", year: "numeric", timeZone: "UTC",
+          })}
+        </time>.
+        <nav class="publication-profile-links" aria-label="Researcher profiles">
+          {researcherProfiles.map((profile, index) => (
+            <>
+              {index > 0 && <span aria-hidden="true">·</span>}
+              <a href={profile.href} target="_blank" rel="noopener noreferrer">
+                <img src={profile.icon} alt="" aria-hidden="true" width="16" height="16" />
+                {profile.label}
+              </a>
+            </>
+          ))}
+        </nav>
+      </p>
 
       <fieldset class="publication-filters">
         <legend>Filter by tags</legend>
