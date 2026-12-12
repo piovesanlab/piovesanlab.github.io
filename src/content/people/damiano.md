@@ -3,7 +3,7 @@ name: Damiano Piovesan
 role: Associate Professor of Biochemistry
 photo: https://research.biomed.unipd.it/img/pp-profile-img/damiano-piovesan.jpg
 orcid: https://orcid.org/0000-0001-8210-2390
-linkedin: https://www.linkedin.com/in/damiano-piovesan/
+linkedin: https://www.linkedin.com/in/damiano-piovesan-a8a6a434/
 order: 0
 ---
 

@@ -441,8 +441,6 @@ footer p {
 @media (max-width: 650px) {
   .home-award { gap: 18px; padding: 22px; }
   .home-award img { width: 64px; }
-  .home-intro { grid-template-columns: 1fr; padding: 24px 0 45px; }
-  .home-photo-placeholder { aspect-ratio: 16 / 8; }
   .home-partners { justify-content: flex-start; flex-wrap: wrap; padding-bottom: 32px; }
   .community-work-heading { flex-direction: column; gap: 8px; }
   .research-community-logos { margin: 0 0 10px; }
@@ -701,13 +699,7 @@ footer p {
 .home-copy > p:not(.eyebrow) { max-width: 850px; color: var(--muted); }
 .home-links { display: flex; gap: 28px; flex-wrap: wrap; padding-top: 12px; }
 .home-links a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-.home-photo-placeholder {
-  aspect-ratio: 4 / 5; margin: 0; border: 1px solid var(--line);
-  background: linear-gradient(145deg, #e5f2f1, #f1f7f6 55%, #d7e9e8);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted);
-}
-.photo-mark { font: 500 clamp(58px, 8vw, 110px) Manrope, sans-serif; letter-spacing: -.08em; color: #8aaeb0; }
-.home-photo-placeholder figcaption { font-size: 14px; margin-top: 10px; }
+.home-photo { display: block; width: 100%; height: auto; }
 .home-areas { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
 .home-area { padding: 26px 30px 15px 0; }
 .home-area + .home-area { border-left: 1px solid var(--line); padding-left: 30px; }
@@ -814,6 +806,9 @@ footer p {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+}
+@media (max-width: 650px) {
+  .home-intro { grid-template-columns: 1fr; padding: 24px 0 45px; }
 }
 @media (max-width: 520px) {
   .airc-project-heading { gap: 12px; }
