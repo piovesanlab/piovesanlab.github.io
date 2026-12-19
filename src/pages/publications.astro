@@ -147,29 +147,26 @@ const researcherProfiles = [
         </label>
       </div>
 
-      <div class="publication-table-wrap">
-        <table class="publication-table publication-full-table">
-          <thead>
-            <tr><th scope="col">Publication</th><th scope="col">Journal / venue</th><th scope="col">Year</th><th scope="col">Type</th><th scope="col">Tags</th></tr>
-          </thead>
-          <tbody id="publication-rows">
-            {publications.map((publication) => (
-              <tr data-title={publication.title.toLowerCase()} data-year={publication.year ?? "0"} data-tags={publication.tags.join("|")}>
-                <td><a href={publication.url}>{publication.title}</a></td>
-                <td>{publication.journal ?? ""}</td>
-                <td>{publication.year ?? ""}</td>
-                <td>{publication.type.replaceAll("-", " ")}</td>
-                <td><div class="publication-row-tags">{publication.tags.map((tag) => <span class="publication-tag">{tag}</span>)}</div></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ul class="publication-results" id="publication-rows">
+        {publications.map((publication) => (
+          <li data-title={publication.title.toLowerCase()} data-year={publication.year ?? "0"} data-tags={publication.tags.join("|")}>
+            <a class="publication-title" href={publication.url}>{publication.title}</a>
+            <div class="publication-details">
+              {publication.journal && <span>{publication.journal}</span>}
+              {publication.year && <strong>{publication.year}</strong>}
+              <span class="publication-type">{publication.type.replaceAll("-", " ")}</span>
+            </div>
+            <div class="publication-row-tags">
+              {publication.tags.map((tag) => <span class="publication-tag">{tag}</span>)}
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   </div>
   <script>
     const filterButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-filter-tag]")];
-    const rows = [...document.querySelectorAll<HTMLTableRowElement>("#publication-rows tr")];
+    const rows = [...document.querySelectorAll<HTMLLIElement>("#publication-rows > li")];
     const count = document.querySelector<HTMLElement>("#publication-count");
     const sort = document.querySelector<HTMLSelectElement>("#publication-sort");
     const selected = new Set<string>();
@@ -221,8 +218,8 @@ const researcherProfiles = [
         const order = Number(a.dataset.year ?? 0) - Number(b.dataset.year ?? 0);
         return mode === "year-asc" ? order : -order;
       });
-      const tbody = document.querySelector("#publication-rows");
-      sorted.forEach((row) => tbody?.append(row));
+      const list = document.querySelector("#publication-rows");
+      sorted.forEach((row) => list?.append(row));
     });
   </script>
 </BaseLayout>
