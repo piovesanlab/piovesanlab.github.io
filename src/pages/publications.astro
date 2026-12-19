@@ -40,6 +40,14 @@ const publications = [...publicationRecords]
   .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title))
   .map((publication) => {
     let journal = publication.journal;
+    if (!journal && publication.type === "preprint" && [
+      "10.64898/2026.04.27.716980",
+      "10.64898/2026.03.30.715414",
+      "10.64898/2026.05.06.722942",
+      "10.64898/2026.06.24.733783",
+    ].includes(publication.doi)) {
+      journal = "bioRxiv";
+    }
     if (!journal && ["10.1093/nar/gkaf1175", "10.1093/nar/gkad928"].includes(publication.doi)) {
       journal = "Nucleic Acids Research";
     } else if (!journal && normalizeTitle(publication.title) === normalizeTitle("Mapping and annotating obesity-related genes in pig and human genomes")) {
