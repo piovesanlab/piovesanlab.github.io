@@ -35,4 +35,4 @@ export const pillars = [
       "When does a sequence variant perturb dynamic protein states enough to change function?",
     ],
   },
-];
+] as const;

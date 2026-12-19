@@ -3,7 +3,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import archive from "../data/orcid-publications.json";
 
-const getTags = (publication) => {
+type Publication = {
+  title: string;
+  year: number | null;
+  journal: string | null;
+  type: string;
+  doi: string | null;
+  url: string;
+};
+type PublicationArchive = {
+  orcid: string;
+  updatedAt: string;
+  publications: Publication[];
+};
+
+const publicationArchive = archive as unknown as PublicationArchive;
+
+const getTags = (publication: Publication): string[] => {
   const text = `${publication.title} ${publication.journal ?? ""}`.toLowerCase();
   const tags = [];
   if (isPreprintRecord(publication)) tags.push("Preprint");
@@ -18,29 +34,29 @@ const getTags = (publication) => {
   return tags.length ? tags : ["Other"];
 };
 
-const normalizeTitle = (title) =>
+const normalizeTitle = (title: string) =>
   title.replace(/<[^>]*>/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const isPreprintRecord = (publication) =>
+const isPreprintRecord = (publication: Publication) =>
   publication.type === "preprint" || /^(?:arxiv|biorxiv)$/i.test(publication.journal ?? "");
 const journalTitles = new Set(
-  archive.publications
+  publicationArchive.publications
     .filter((publication) => !isPreprintRecord(publication) && publication.type === "journal-article")
     .map((publication) => normalizeTitle(publication.title)),
 );
 // This preprint was published under a shortened title in Protein Science.
 const publishedUnderDifferentTitle = new Set(["10.1101/2022.03.03.482768"]);
-const publicationRecords = archive.publications.filter((publication) => {
+const publicationRecords = publicationArchive.publications.filter((publication) => {
   if (publication.type === "data-set") return false;
   if (!isPreprintRecord(publication)) return true;
   return !journalTitles.has(normalizeTitle(publication.title)) &&
-    !publishedUnderDifferentTitle.has(publication.doi);
+    !(publication.doi && publishedUnderDifferentTitle.has(publication.doi));
 });
 
 const publications = [...publicationRecords]
   .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title))
   .map((publication) => {
     let journal = publication.journal;
-    if (!journal && publication.type === "preprint" && [
+    if (!journal && publication.doi && publication.type === "preprint" && [
       "10.64898/2026.04.27.716980",
       "10.64898/2026.03.30.715414",
       "10.64898/2026.05.06.722942",
@@ -48,7 +64,7 @@ const publications = [...publicationRecords]
     ].includes(publication.doi)) {
       journal = "bioRxiv";
     }
-    if (!journal && ["10.1093/nar/gkaf1175", "10.1093/nar/gkad928"].includes(publication.doi)) {
+    if (!journal && publication.doi && ["10.1093/nar/gkaf1175", "10.1093/nar/gkad928"].includes(publication.doi)) {
       journal = "Nucleic Acids Research";
     } else if (!journal && normalizeTitle(publication.title) === normalizeTitle("Mapping and annotating obesity-related genes in pig and human genomes")) {
       journal = "Protein and Peptide Letters";
@@ -63,7 +79,7 @@ const tags = [...new Set(publications.flatMap((publication) => publication.tags)
 const researcherProfiles = [
   {
     label: "ORCID",
-    href: `https://orcid.org/${archive.orcid}`,
+    href: `https://orcid.org/${publicationArchive.orcid}`,
     icon: "/brand/orcid.svg",
   },
   {
@@ -90,8 +106,8 @@ const researcherProfiles = [
     <section class="publication-browser" aria-label="Publication list">
       <p class="publication-meta-line">
         {publications.length} public works, including preprints; coverage reflects the public ORCID record. List updated{" "}
-        <time datetime={archive.updatedAt}>
-          {new Date(archive.updatedAt).toLocaleDateString("en-GB", {
+        <time datetime={publicationArchive.updatedAt}>
+          {new Date(publicationArchive.updatedAt).toLocaleDateString("en-GB", {
             month: "long", year: "numeric", timeZone: "UTC",
           })}
         </time>.

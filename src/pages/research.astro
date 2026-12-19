@@ -6,8 +6,8 @@ import FundingSignature from "../components/FundingSignature.astro";
 import { pillars } from "../data/research";
 import { ledSoftware, contributedSoftware } from "../data/resources";
 
-const publicationFilter = (tag) => `/publications/?tag=${encodeURIComponent(tag)}`;
-const resourceIconKind = (resource) => resource.href.includes("github.com") ? "github" : resource.kind === "database" ? "database" : resource.kind === "project" ? "project" : "website";
+const publicationFilter = (tag: string) => `/publications/?tag=${encodeURIComponent(tag)}`;
+const resourceIconKind = (resource: { href: string; kind: string }) => resource.href.includes("github.com") ? "github" : resource.kind === "database" ? "database" : resource.kind === "project" ? "project" : "website";
 const relatedBySection = {
   "dynamic-states": {
     publications: ["Protein disorder", "Interactions", "Structure & ensembles"],
@@ -64,7 +64,7 @@ const relatedBySection = {
         <span class="legend-color type-tool">Tool</span>
         <span class="legend-color type-project">Project</span>
       </div>
-      {pillars.map((p, i) => (
+      {pillars.map((p) => (
         <section class="content-section research-section" id={p.id}>
           <h2>{p.title}</h2>
           <p>
