@@ -75,7 +75,13 @@ const publications = [...publicationRecords]
     }
     return { ...publication, journal, tags: getTags({ ...publication, journal }) };
   });
-const tags = [...new Set(publications.flatMap((publication) => publication.tags))].sort();
+const tagCounts = new Map<string, number>();
+for (const publication of publications) {
+  for (const tag of publication.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = [...tagCounts.keys()].sort();
 const researcherProfiles = [
   {
     label: "ORCID",
@@ -127,9 +133,9 @@ const researcherProfiles = [
       <fieldset class="publication-filters">
         <legend>Filter by tags</legend>
         <div class="publication-tag-options">
-          <button type="button" class="filter-tag is-active" data-filter-tag="all" aria-pressed="true">All tags</button>
+          <button type="button" class="filter-tag is-active" data-filter-tag="all" aria-pressed="true">All tags ({publications.length})</button>
           {tags.map((tag) => (
-            <button type="button" class="filter-tag" data-filter-tag={tag} aria-pressed="false">{tag}</button>
+            <button type="button" class="filter-tag" data-filter-tag={tag} aria-pressed="false">{tag} ({tagCounts.get(tag)})</button>
           ))}
         </div>
         <p class="small">Select one or more tags to show matching publications.</p>
