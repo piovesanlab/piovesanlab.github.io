@@ -21,9 +21,30 @@ const softwareGroups = [
   { id: "led-or-co-led", label: "Led, co-led or provided scientific leadership", resources: ledSoftware },
   { id: "code-and-data-contributions", label: "Contributed software and resources", resources: contributedSoftware },
 ];
+
+const items = [
+  ...databaseResources.map(resource => ({
+    "@type": resource.id === "apicuron" ? "SoftwareApplication" : "Dataset",
+    name: resource.name,
+    description: resource.description,
+    url: resource.links.find(link => link.type === "website")?.href,
+  })),
+  ...[...benchmarkResources, ...publicationLinkedSoftware].map(resource => ({
+    "@type": "role" in resource ? "SoftwareSourceCode" : "CreativeWork",
+    name: resource.name,
+    description: resource.description,
+    url: resource.links.find(link => link.type === "website")?.href ?? resource.links[0]?.href,
+  })),
+  ...softwareGroups.flatMap(group => group.resources.map(resource => ({
+    "@type": resource.type === "github" ? "SoftwareSourceCode" : "SoftwareApplication",
+    name: resource.label,
+    description: softwareDescriptions[resource.label]?.description,
+    url: resource.href,
+  }))),
+];
 ---
 
-<BaseLayout title="Resources">
+<BaseLayout title="Resources" items={items}>
   <div class="wrap resources-layout">
     <PageIntro label="Resources" />
     <nav class="resources-sidebar" aria-label="Resource sections">

@@ -1,13 +1,52 @@
 ---
 import "../styles/global.css";
 interface Props {
+  items?: Record<string, unknown>[];
   title?: string;
   description?: string;
 }
 const {
   title,
+  items,
   description = "Piovesan Lab studies how protein sequences encode disorder, conformational heterogeneity and context-dependent function at the University of Padua.",
 } = Astro.props;
+const pageTitle = title ? `${title} — Piovesan Lab` : 'Piovesan Lab — Computational Biology of Dynamic Proteins';
+const site = new URL("/", Astro.site ?? Astro.url);
+const lab = { "@id": new URL("#lab", site).href };
+const website = { "@id": new URL("#website", site).href };
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      ...lab,
+      "@type": "ResearchOrganization",
+      name: "Piovesan Lab",
+      url: site.href,
+      logo: new URL("/brand/piovesan-lab-alternate.png", site).href,
+      parentOrganization: {
+        "@type": "Organization",
+        name: "Department of Biomedical Sciences",
+        url: "https://www.biomed.unipd.it/en/",
+        parentOrganization: {
+          "@type": "CollegeOrUniversity",
+          name: "University of Padua",
+          url: "https://www.unipd.it/en/",
+        },
+      },
+    },
+    { ...website, "@type": "WebSite", name: "Piovesan Lab", url: site.href, publisher: lab },
+    {
+      "@type": items ? "CollectionPage" : "WebPage",
+      name: pageTitle,
+      url: new URL(Astro.url.pathname, site).href,
+      isPartOf: website,
+      inLanguage: "en",
+      mainEntity: items
+        ? { "@type": "ItemList", numberOfItems: items.length, itemListElement: items }
+        : Astro.url.pathname === "/" ? lab : undefined,
+    },
+  ],
+};
 const links = ["Research", "People", "Resources", "Publications", "Join"];
 ---
 
@@ -20,7 +59,10 @@ const links = ["Research", "People", "Resources", "Publications", "Join"];
     <meta name="theme-color" content="#f4f8f8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#13262d" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
-    <title>{title ? `${title} — Piovesan Lab` : 'Piovesan Lab — Computational Biology of Dynamic Proteins'}</title>
+    <title>{pageTitle}</title>
+    {title !== "Page not found" && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")} />
+    )}
   </head>
   <body>
     <a class="skip" href="#main">

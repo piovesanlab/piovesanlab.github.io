@@ -57,9 +57,18 @@ const formerStudents = [
   { name: "Syed Fahad Hassan", course: "Data Science", affiliation: "Erasmus exchange" },
   { name: "Tanner Aaron Graves", course: "Data Science", affiliation: "University of Padua" },
 ];
+
+const items = roleGroups.flatMap(group => group.people.map(({ data }) => ({
+  "@type": "Person",
+  name: data.name,
+  jobTitle: data.role,
+  image: data.photo && new URL(data.photo, Astro.site ?? Astro.url).href,
+  sameAs: [data.orcid, data.linkedin].filter(Boolean),
+  memberOf: { "@id": new URL("/#lab", Astro.site ?? Astro.url).href },
+})));
 ---
 
-<BaseLayout title="People">
+<BaseLayout title="People" items={items}>
   <div class="wrap">
     <PageIntro label="People" />
     {await Promise.all(roleGroups.map(async (group) => (

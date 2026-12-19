@@ -104,9 +104,21 @@ const researcherProfiles = [
     icon: "/brand/googlescholar.svg",
   },
 ];
+
+const items = publications.map(paper => ({
+  "@type": paper.type === "book" ? "Book" : paper.type === "other" ? "CreativeWork" : "ScholarlyArticle",
+  name: paper.title,
+  url: paper.url,
+  identifier: paper.doi ?? undefined,
+  datePublished: paper.year?.toString(),
+  isPartOf: paper.journal ? {
+    "@type": paper.type === "journal-article" && !isPreprintRecord(paper) ? "Periodical" : "CreativeWork",
+    name: paper.journal,
+  } : undefined,
+}));
 ---
 
-<BaseLayout title="Publications">
+<BaseLayout title="Publications" items={items}>
   <div class="wrap">
     <PageIntro label="Publications" />
     <section class="publication-browser" aria-label="Publication list">
