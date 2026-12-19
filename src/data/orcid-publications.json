@@ -1,6 +1,6 @@
 {
   "orcid": "0000-0001-8210-2390",
-  "updatedAt": "2026-11-13T13:13:33.081Z",
+  "updatedAt": "2026-12-19T10:51:59.398Z",
   "publications": [
     {
       "title": "Advances in Protein Function Prediction from the Fifth CAFA Challenge",
@@ -960,7 +960,7 @@
       "journal": null,
       "type": "data-set",
       "doi": null,
-      "url": "http://apicuron.org/curators/0000-0001-8210-2390/disprot"
+      "url": "https://apicuron.org/curators/0000-0001-8210-2390/disprot"
     }
   ]
 }
